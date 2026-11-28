@@ -2,10 +2,12 @@ export interface Project {
   id: string;
   tag: string;
   title: string;
-  category: 'AI / ML' | 'Embedded / IoT' | 'Software Systems' | 'Data Structures';
+  outcome?: string;
+  category: 'All' | 'Web' | 'AI / ML' | 'Systems' | 'Embedded / Hardware' | 'Embedded / IoT' | 'Software Systems' | 'Data Structures';
   description: string;
   technologies: string[];
   metrics: string[];
+  role?: string;
   status: 'Production' | 'Prototype' | 'Research';
   githubUrl?: string;
   demoUrl?: string;

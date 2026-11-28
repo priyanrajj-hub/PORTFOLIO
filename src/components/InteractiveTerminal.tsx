@@ -4,7 +4,9 @@ import {
   RotateCcw,
   Palette
 } from 'lucide-react';
-import { PERSONAL_INFO, PROJECTS_DATA, CODING_PROFILES } from '../data/portfolioData';
+import { PERSONAL_INFO, PROJECTS_DATA, CODING_PROFILES, HACKATHONS_DATA } from '../data/portfolioData';
+import { SKILLS_DATA } from '../data/skills';
+import { CERTIFICATES_DATA } from '../data/certificates';
 import { getResumeUrl } from '../utils/resume';
 
 interface TerminalOutput {
@@ -12,7 +14,7 @@ interface TerminalOutput {
   output: React.ReactNode;
 }
 
-const AVAILABLE_COMMANDS = ['help', 'whoami', 'projects', 'cp', 'skills', 'education', 'specs', 'contact', 'theme', 'resume', 'clear'];
+const AVAILABLE_COMMANDS = ['help', 'whoami', 'projects', 'cp', 'skills', 'cert', 'hackathons', 'education', 'specs', 'contact', 'theme', 'resume', 'clear'];
 
 const THEMES: Record<string, { name: string; accent: string; accent2: string }> = {
   gold: { name: 'Arc Reactor Gold', accent: '#ffb703', accent2: '#ff6b35' },
@@ -121,7 +123,9 @@ export const InteractiveTerminal: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs py-1.5 font-mono">
             <div><span className="text-amber-400 font-bold">whoami</span> - Display researcher credentials & UID</div>
             <div><span className="text-amber-400 font-bold">projects</span> - Query active engineering nodes & repos</div>
-            <div><span className="text-amber-400 font-bold">skills</span> - Output technical tool stack</div>
+            <div><span className="text-amber-400 font-bold">skills</span> - Output 6 categorized technical tool stacks</div>
+            <div><span className="text-amber-400 font-bold">cert</span> - List verified certificates & credentials</div>
+            <div><span className="text-amber-400 font-bold">hackathons</span> - View national hackathons & awards</div>
             <div><span className="text-amber-400 font-bold">cp</span> - Competitive coding records (LeetCode/Codeforces)</div>
             <div><span className="text-amber-400 font-bold">education</span> - Triple degree academic tracks</div>
             <div><span className="text-amber-400 font-bold">specs</span> - Display hardware mainframe specifications</div>
@@ -178,11 +182,45 @@ export const InteractiveTerminal: React.FC = () => {
 
       case 'skills':
         res = (
-          <div className="text-xs space-y-1.5 py-1 text-[#f4f1ea] font-mono">
-            <p><span className="text-amber-400 font-semibold">[Core Languages]:</span> C (Strict ANSI), C++, Python 3, TypeScript, SQL, Assembly</p>
-            <p><span className="text-orange-400 font-semibold">[AI / Data Systems]:</span> LinUCB Bandits, NumPy, Pandas, OpenCV, Multispectral NDVI</p>
-            <p><span className="text-emerald-400 font-semibold">[Hardware / Embedded]:</span> BLE 5.0 Core, Arduino, ESP32, Ultrasonic Sensor Arrays, MicroSD I/O</p>
-            <p><span className="text-amber-200 font-semibold">[Tooling & Cloud]:</span> Git, GitHub Actions, Linux Bash, Vite, Vercel, Docker</p>
+          <div className="text-xs space-y-2 py-1 text-[#f4f1ea] font-mono">
+            {SKILLS_DATA.map((cat, idx) => (
+              <div key={idx}>
+                <span className="text-amber-400 font-semibold">[{cat.title}]: </span>
+                <span className="text-[#9a9aa8]">{cat.skills.map((s) => s.name).join(', ')}</span>
+              </div>
+            ))}
+          </div>
+        );
+        break;
+
+      case 'cert':
+      case 'certificates':
+        res = (
+          <div className="space-y-1.5 py-1 font-mono text-xs">
+            {CERTIFICATES_DATA.map((c) => (
+              <div key={c.id} className="border-l-2 border-emerald-400 pl-2">
+                <span className="text-emerald-300 font-bold">[{c.issuer}]</span> <span className="text-white">{c.title}</span> <span className="text-[#6b6b7a]">({c.year})</span>
+                {c.credentialId && <p className="text-[#9a9aa8] text-[11px]">ID: {c.credentialId}</p>}
+                {c.verifyUrl && (
+                  <a href={c.verifyUrl} target="_blank" rel="noreferrer" className="text-[#ffb703] underline text-[11px] block">
+                    Verify Credential &rarr;
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        );
+        break;
+
+      case 'hackathons':
+        res = (
+          <div className="space-y-1.5 py-1 font-mono text-xs">
+            {HACKATHONS_DATA.map((h, i) => (
+              <div key={i} className="border-l-2 border-orange-400 pl-2">
+                <span className="text-orange-300 font-bold">[{h.status}]</span> <span className="text-white">{h.name}</span>
+                <p className="text-[#9a9aa8] text-[11px]">{h.organizer} &bull; {h.description}</p>
+              </div>
+            ))}
           </div>
         );
         break;

@@ -3,11 +3,12 @@ import { Cpu, Terminal, Code2, Globe, Wrench, Sparkles } from 'lucide-react';
 import { SKILLS_DATA } from '../data/skills';
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
-  'Languages': <Code2 className="w-4 h-4 text-[#ffb703]" />,
-  'AI / Machine Learning': <Cpu className="w-4 h-4 text-[#ff6b35]" />,
-  'Embedded & Systems': <Terminal className="w-4 h-4 text-[#ffb703]" />,
-  'Web Technologies': <Globe className="w-4 h-4 text-[#ff6b35]" />,
-  'Tools & DevOps': <Wrench className="w-4 h-4 text-[#ffb703]" />,
+  'Programming Languages': <Code2 className="w-4 h-4 text-[#ffb703]" />,
+  'Machine Learning & Data Science': <Cpu className="w-4 h-4 text-[#ff6b35]" />,
+  'Embedded Systems & Hardware': <Terminal className="w-4 h-4 text-[#ffb703]" />,
+  'Web & Cloud Platforms': <Globe className="w-4 h-4 text-[#ff6b35]" />,
+  'DevOps & Engineering Practices': <Wrench className="w-4 h-4 text-[#ffb703]" />,
+  'Core Computer Science & Theory': <Sparkles className="w-4 h-4 text-[#ffb703]" />,
 };
 
 export const SkillsSection: React.FC = () => {

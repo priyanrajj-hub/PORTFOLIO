@@ -1,4 +1,4 @@
-import type { Project, Certification, RoadmapItem, EducationItem, CodingProfile, ExperienceItem, HackathonItem } from '../types';
+import type { Certification, RoadmapItem, EducationItem, CodingProfile, ExperienceItem, HackathonItem } from '../types';
 
 export const PERSONAL_INFO = {
   name: 'Priyanraj J',
@@ -265,108 +265,7 @@ export const EDUCATION_DATA: EducationItem[] = [
   },
 ];
 
-export const PROJECTS_DATA: Project[] = [
-  {
-    id: 'canopy',
-    tag: 'AGRISENSE//01',
-    title: 'Canopy — Global Satellite & IoT Vegetation Health Monitor',
-    category: 'AI / ML',
-    description: 'Enterprise environmental platform merging AGRISENSE embedded hardware telemetry with global satellite multispectral imagery to provide continuous, real-time vegetation health analytics, drought forecasting, and precision agricultural indices.',
-    technologies: ['Python', 'Computer Vision', 'Satellite Telemetry', 'Multispectral NDVI', 'Vercel'],
-    metrics: ['Live Satellite Data Feed', 'Production Vercel Deployment', 'Hardware Integration'],
-    status: 'Production',
-    githubUrl: 'https://github.com/priyanrajj-hub/smart-plant-health-monitoring-using-solar-images',
-    demoUrl: 'https://smart-plant-health-monitoring-using-solar-images-82n-7gkgfmu7i.vercel.app',
-  },
-  {
-    id: 'ble-attendance',
-    tag: 'SYSTEMS//02',
-    title: 'Attendance BLE Platform (Proximity Micro-Broadcaster)',
-    category: 'Embedded / IoT',
-    description: 'Hardware-anchored proximity validation architecture establishing low-latency Bluetooth Low Energy (BLE) handshakes between student broadcaster nodes and faculty scanning hubs for tamper-proof automated classroom attendance.',
-    technologies: ['Embedded C', 'BLE 5.0 Core', 'Android/ESP32 BLE', 'Proximity RSSI Filtering'],
-    metrics: ['Sub-second Handshake Timing', 'Foreground Session Integrity', 'Zero Beacon Spoofing'],
-    status: 'Prototype',
-    githubUrl: 'https://github.com/priyanrajj-hub/attendance-ble-platform',
-  },
-  {
-    id: 'os-capstone',
-    tag: 'CAPSTONE//03',
-    title: 'AI-DAX Lite — AI-Driven OS Process Scheduling Simulator',
-    category: 'Software Systems',
-    description: 'Next-generation Operating System Process Scheduling Engine powered by LinUCB Contextual Multi-Armed Bandit algorithms. Dynamically predicts workload bursts, optimizes CPU execution queues, and visualizes live latency benchmarks.',
-    technologies: ['C / C++', 'LinUCB Bandit Algorithm', 'POSIX Process Simulation', 'Telemetry Dashboard'],
-    metrics: ['Reinforcement Learning CPU Allocation', 'Dynamic Quantum Tuning', 'Real-time Telemetry'],
-    status: 'Research',
-    githubUrl: 'https://github.com/priyanrajj-hub/operatingsystemsprojectcapstone',
-  },
-  {
-    id: 'friend-recommendation',
-    tag: 'DATA_STRUCTURES//04',
-    title: 'Graph-Theoretic Friend Recommendation System',
-    category: 'Data Structures',
-    description: 'Research Expo Project No. 23 engineering scalable graph traversal algorithms (BFS, Adamic-Adar, Jaccard Similarity, Common Neighbors) for large-scale relational social graph clustering and link prediction.',
-    technologies: ['C++', 'Graph Algorithms', 'Adamic-Adar Index', 'Similarity Matrices'],
-    metrics: ['Sub-quadratic Graph Clustering', 'B.Tech DS Expo Project', 'Comprehensive Formal Paper'],
-    status: 'Production',
-    githubUrl: 'https://github.com/priyanrajj-hub/DATASTRUCCTURE-RESEARCHEXPO-PROBNO-23',
-  },
-  {
-    id: 'pharma-evergreen',
-    tag: 'SYS_C//05',
-    title: 'Pharmaceutical Evergreening Detection & Management Engine',
-    category: 'Software Systems',
-    description: 'High-performance patent registry and anti-evergreening engine written in structural C. Features fuzzy drug name matching using dynamic programming Levenshtein distance, serialized binary I/O, and struct-based relational lookup tables.',
-    technologies: ['C (Strict ANSI)', 'Levenshtein Metric', 'Binary File I/O', 'Struct Data Records'],
-    metrics: ['Sub-millisecond Fuzzy Search', '100% Binary Serialized DB', 'B.Tech Project Expo Finalist'],
-    status: 'Production',
-    githubUrl: 'https://github.com/priyanrajj-hub/PORTFOLIO',
-  },
-  {
-    id: 'patrol-robot',
-    tag: 'ROBOTICS//06',
-    title: 'Smart Autonomous Patrol Robot Architecture',
-    category: 'Embedded / IoT',
-    description: 'Autonomous tracking robotics platform engineered with hardware safe-states. Integrates real-time ultrasonic sensor arrays for obstacle avoidance, hazardous gas/smoke intelligence parsing, step-down buck converters, and an on-board MicroSD card module for stable telemetry data logging.',
-    technologies: ['Embedded C', 'Arduino / ESP32', 'Ultrasonic Array', 'Gas Telemetry', 'MicroSD Logging'],
-    metrics: ['20ms Hardware Polling Loop', 'Gas Hazard Auto-Trigger', 'Relay Fail-Safe Protection'],
-    status: 'Prototype',
-    githubUrl: 'https://github.com/priyanrajj-hub/ardiuno-and-canopy2',
-  },
-  {
-    id: 'student-mgmt',
-    tag: 'DATA_CLI//07',
-    title: 'Student Data Management Engine (CLI)',
-    category: 'Software Systems',
-    description: 'Full-featured Python CLI data platform handling automated attendance tracking, multi-tier ranking arrays, CSV export and rollback backups, and curriculum validation matrices.',
-    technologies: ['Python 3', 'CLI Architecture', 'CSV Streaming', 'Data Integrity Checks'],
-    metrics: ['Zero Third-party Dependencies', 'Automated Daily Backups', 'Real-time Rank Computation'],
-    status: 'Production',
-    githubUrl: 'https://github.com/priyanrajj-hub/student-management-system-python',
-  },
-  {
-    id: 'chatbot',
-    tag: 'AI_INTEL//08',
-    title: 'CodeAlpha Intent-Normalized AI Chatbot',
-    category: 'AI / ML',
-    description: 'Rule-based computational conversational agent built for the CodeAlpha Internship. Features clean intent matching pipelines, input lemmatization, and environment-driven response configuration.',
-    technologies: ['Python', 'NLP Preprocessing', 'Rule-Based Intent Classifier', 'Clean Architecture'],
-    metrics: ['Sub-5ms Execution Time', 'Environment-Driven Config', 'CodeAlpha Verified'],
-    status: 'Production',
-    githubUrl: 'https://github.com/priyanrajj-hub/CodeAlpha_BasicChatbot-',
-  },
-  {
-    id: 'maom-adm',
-    tag: 'OPTIMIZATION//09',
-    title: 'Mahābhārata: Adaptive Digital Mastery (ADM) Platform',
-    category: 'AI / ML',
-    description: 'Mathematical optimization modeling suite applying statistical heuristics, automated GitHub Actions CI pipelines, and algorithmic decision matrices to high-constraint scenario solvers.',
-    technologies: ['Python', 'Mathematical Modeling', 'Automated CI/CD', 'Data Mining Heuristics'],
-    metrics: ['Automated GitHub CI Pipeline', 'High-Constraint Solver'],
-    status: 'Production',
-    githubUrl: 'https://github.com/priyanrajj-hub/MAOM-PROJECT-2-ADM',
-  },
-];
+export { PROJECTS_DATA } from './projects';
 
 export const ROADMAP_DATA: RoadmapItem[] = [
   {
