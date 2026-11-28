@@ -37,41 +37,41 @@ Priyanraj is concurrently pursuing three rigorous academic programs across premi
 - Python Developer Intern @ CodeAlpha (June – July 2026): Engineered intent-normalized conversational rule engines, NLP preprocessing pipelines, and clean modular code architectures.
 
 4. FLAGSHIP ENGINEERED SYSTEMS & REPOSITORIES:
-1. AGRISENSE — Smart Plant Health Monitoring (Satellite & Sensor Data)
-   - Tech: Python, ESP32, Sentinel Hub, FDC1004 Capacitive Sensing, scikit-learn, Conformal Prediction, Vercel
+1. Royals Intelligence OS (SupeRR Selector S2 | Rajasthan Royals & Unstop Official)
+   - Tech: Python, Three.js / WebGL, Pressure Analytics, AI Copilot, Pytest (15 Tests), Vercel
+   - Architecture: Tactical decision-support OS for Rajasthan Royals SupeRR Selector S2 featuring match pressure analytics, an intelligent AI Copilot for scenario simulation, and a full 3D interactive WebGL stadium dashboard deployed on Vercel with 15 passing Pytest unit tests.
+
+2. AGRISENSE — Smart Plant Health Monitoring (Satellite & Sensor Data)
+   - Tech: Python, ESP32, Sentinel Hub NDVI, FDC1004 Capacitive Sensing, scikit-learn, Conformal Prediction, Vercel
    - Architecture: Dual-tier crop stress detection integrating field-level Sentinel Hub NDVI satellite time series with in-situ ESP32 capacitive sensing for leaf dielectric moisture signals. 3-class classifier with conformal prediction for statistically calibrated confidence sets, backed by 7 merged MLOps validation tests and IEEE methodology paper. SIH 2026 pitch deck.
 
-2. Low-Cost Electrochemical Impedance Spectroscopy (EIS) Rig for Li-Ion Batteries
-   - Tech: Python, ESP32, AD9833 Waveform Generator, ADS1115 ADC, scikit-learn, Random Forest
+3. APAAR-Verify — One Nation One Student ID Verification & AICTE Governance
+   - Tech: React 19, TypeScript, Node.js, AI/ML, Cloud Firestore, NEP 2020 Schema, Vercel
+   - Architecture: Official Smart India Hackathon 2026 platform (SIH Idea ID 225558, AICTE Academic ID Verification problem statement in the AI/ML & Cloud category). Priyanraj is Team Leader for Team META MONKEY, leading system design, verification pipelines, and cloud deployment. Aligned with NEP 2020 and DPDP Act 2023.
+
+4. Low-Cost Electrochemical Impedance Spectroscopy (EIS) Rig for Li-Ion Batteries
+   - Tech: Python, ESP32, AD9833 Waveform Generator, ADS1115 16-bit ADC, scikit-learn, Random Forest
    - Architecture: Affordable (~INR 2,500 / $30) low-frequency EIS demonstrator predicting battery State of Health (SoH) and detecting internal short-circuit signatures from dendrite growth and SEI-layer thickening that voltage checks miss. Open-sourced under MIT license.
 
-3. APAAR-Verify — Student Academic ID Verification Platform
-   - Tech: React 19, TypeScript, Node.js, AI/ML, Cloud Firestore, Vercel
-   - Architecture: Official Smart India Hackathon 2026 platform (SIH Idea ID 225558, AICTE Academic ID Verification problem statement in the AI/ML & Cloud category). Priyanraj is Team Leader for Team META MONKEY, leading system design, verification pipelines, and cloud deployment.
+5. ⟨Φ⁺⟩ QT-1.6 — Quantum Entanglement & Correlation Statistics Simulator
+   - Tech: Python, Qiskit Core, IBM Quantum, Chart.js, Quantum State Vectors
+   - Architecture: Submission for RIT Quant-A-Thon 2026 Pre-Screening. Leverages IBM Qiskit and state-vector computations to model Bell-state (|Φ⁺⟩) quantum entanglement, simulate quantum noise channels, verify CHSH Bell inequality violations, and visualize correlation matrices.
 
-4. BLE Campus Attendance Platform with Automated Security Hardening
-   - Tech: Flutter, Dart, Firebase (Firestore, Auth), BLE 5.0, GitHub Actions CI/CD
+6. BLE Campus Attendance Platform with Automated Security Hardening
+   - Tech: Flutter, Dart, Firebase (Firestore, Auth), BLE 5.0 Core, GitHub Actions CI/CD
    - Architecture: Campus-wide Bluetooth Low Energy attendance tracking platform. Conducted deep vulnerability auditing: patched privilege escalation, self-approval bypasses, PII leakage, and UID truncation. Added automated APK static analysis and CI/CD pipelines.
 
-5. Ada — 3D Holographic AI Companion & Financial Market Analyst
-   - Tech: React 19, Three.js, VRM Avatar, Zustand, FastAPI, Web Scraping API, Conversational Memory
-   - Architecture: Full-stack interactive companion with a 3D VRM avatar supporting real-time facial expressions, morph targets, custom shaders, and glassmorphic HUD. Implemented a web scraper API that extracts tabular financial data, coupled with an episodic memory engine.
-
-6. MarketMind — AI Quantitative Market Analyser & Pedagogical Platform
-   - Tech: FastAPI, Streamlit, LightGBM, RAG Pipeline, Walk-Forward Validation, Python
-   - Architecture: Algorithmic trading analysis and tutoring suite powered by LightGBM and a RAG-based teaching engine, backed by 10 automated test suites. Rigorous walk-forward out-of-sample backtesting on NIFTY 50, SPY, and BTC-USD.
-
-7. Campus Helpdesk Management System & 3D Memory Visualizer
-   - Tech: C (Strict ANSI), Pointers, Dynamic Linked Lists, Three.js, WebGL 3D, Vercel
-   - Architecture: Dynamic FIFO queue in C with pointer manipulation, request ID indexing, and O(N) search for lab/network routing. Paired with an interactive 3D WebGL pointer-memory visualizer deployed on Vercel.
+7. J.A.R.V.I.S. AI Agent — Stock Market Intelligence & Forecasting
+   - Tech: Python, Gemini API, Quantitative Finance, Streamlit, Technical Indicators, Pandas
+   - Architecture: Algorithmic trading and financial market analytics platform powered by the Gemini API and quantitative statistical indicators (RSI, MACD, Bollinger Bands) with walk-forward backtesting.
 
 8. AI-DAX Lite — AI-Driven OS Process Scheduling Simulator (Capstone Project)
-   - Tech: C / C++, LinUCB Contextual Multi-Armed Bandit algorithm, POSIX process simulation, dynamic telemetry
+   - Tech: C / C++, Python, LinUCB Contextual Multi-Armed Bandit algorithm, POSIX process simulation, dynamic telemetry
    - Architecture: Replaces static Round-Robin/SJF schedulers with Reinforcement Learning (LinUCB) to predict workload bursts and dynamically adjust time quantum for zero CPU starvation.
 
-9. Interactive 3D Systems Engineering Portfolio & J.A.R.V.I.S. Mainframe
-   - Tech: React 19, TypeScript, Three.js, Tailwind v4, Vercel Edge Serverless, GitHub Actions
-   - Architecture: High-performance portfolio with Three.js 3D core, dual-persona voice assistant, shell emulator, and zero-leakage Vercel edge proxy.
+9. Graph-Theoretic Friend Recommendation Engine (Research Expo No. 23)
+   - Tech: C++, JavaScript, Graph Traversal (BFS), Adamic-Adar Index, Jaccard Metric
+   - Architecture: Research Expo Project No. 23 engineering scalable graph traversal algorithms (BFS, Adamic-Adar Index, Jaccard Similarity, Common Neighbors) for large-scale relational social graph clustering.
 
 10. Smart Autonomous Patrol Robot Architecture
     - Tech: Embedded C, Arduino/ESP32, Ultrasonic Sensor Array, MQ Gas Sensors, MicroSD Logging
@@ -80,8 +80,9 @@ Priyanraj is concurrently pursuing three rigorous academic programs across premi
 11. Student Data Management Engine (CLI)
     - Tech: Python 3, CLI Architecture, CSV streaming, automated rollback backups (~1,200 lines).
 
-12. Multi-Sensor Environmental Telemetry Hub
-    - Tech: Arduino, ESP32, Flask, SQLite, 7 discrete sensors (DHT11, gas, rain, light, sound, IR, ultrasonic).
+12. Interactive 3D Systems Engineering Portfolio & J.A.R.V.I.S. Mainframe
+    - Tech: React 19, TypeScript, Three.js, Tailwind v4, Vercel Edge Serverless, GitHub Actions
+    - Architecture: High-performance portfolio with Three.js 3D core, dual-persona voice assistant, shell emulator, and zero-leakage Vercel edge proxy.
 
 5. VERIFIED LICENSES, CERTIFICATIONS & COMPETITIONS:
 1. Smart India Hackathon 2026: Team Leader (Team META MONKEY), Idea ID 225558 (APAAR-Verify & AGRISENSE)
@@ -117,11 +118,11 @@ export function getGroundedFallbackResponse(query: string, langCode: string = 'e
   const q = query.toLowerCase().trim();
 
   // 1. Projects Query
-  if (q.includes('project') || q.includes('canopy') || q.includes('agrisense') || q.includes('os') || q.includes('linucb') || q.includes('ble') || q.includes('built')) {
+  if (q.includes('project') || q.includes('royals') || q.includes('canopy') || q.includes('agrisense') || q.includes('os') || q.includes('linucb') || q.includes('ble') || q.includes('built')) {
     if (langCode === 'ta') {
-      return `ஜார்விஸ் திட்டம் அறிக்கை, ஐயா:\n\nபிரியன்ராஜ் அவர்கள் 9+ முக்கிய பொறியியல் திட்டங்களை உருவாக்கியுள்ளார்:\n1. கேனோபி (AGRISENSE): செயற்கைக்கோள் மற்றும் ஐஓடி தாவர ஆரோக்கியக் கண்காணிப்பு தளம் (Vercel-ல் நேரலையில் உள்ளது).\n2. AI-DAX லைட்: LinUCB bandit அல்காரிதம் மூலம் இயங்கும் அதிநவீன ஓஎஸ் பிராசஸ் ஷெட்யூலர் சிமுலேட்டர்.\n3. BLE வருகைப் பதிவு தளம்: புளூடூத் பீக்கான் மற்றும் ஆர்எஸ்எஸ்ஐ தூர சரிபார்ப்பு சாதனம்.\n4. வரைபட நண்பர் பரிந்துரை: Research Expo 23 திட்டம் (Adamic-Adar & Jaccard அல்காரிதம்கள்).\n5. மருந்து காப்புரிமை தேடுபொறி: ANSI C மொழியில் Levenshtein தூரத்துடன் பைனரி கோப்பு சேமிப்பகம்.`;
+      return `ஜார்விஸ் திட்டம் அறிக்கை, ஐயா:\n\nபிரியன்ராஜ் அவர்கள் 12+ முக்கிய பொறியியல் திட்டங்களை உருவாக்கியுள்ளார்:\n1. Royals Intelligence OS (ராஜஸ்தான் ராயல்ஸ் SupeRR Selector S2 வெப்ஜிஎல் டேஷ்போர்டு).\n2. AGRISENSE: செயற்கைக்கோள் மற்றும் ஐஓடி தாவர ஆரோக்கியக் கண்காணிப்பு தளம் (Vercel-ல் நேரலையில் உள்ளது).\n3. APAAR-Verify: தேசிய AICTE மாணவர் சரிபார்ப்பு மற்றும் ஆளுகை தளம் (SIH 2026).\n4. குறைந்த விலை பேட்டரி EIS ரிக்: லித்தியம் அயன் பேட்டரி மின்வேதியியல் சோதனைக் கருவி (~INR 2,500).\n5. QT-1.6 குவாண்டம் சிமுலேட்டர்: Qiskit மூலம் குவாண்டம் என்டாங்கில்மென்ட் மாதிரி.\n6. AI-DAX லைட்: LinUCB bandit மூலம் இயங்கும் அதிநவீன ஓஎஸ் பிராசஸ் ஷெட்யூலர் சிமுலேட்டர்.`;
     }
-    return `At your service, Sir. Accessing Priyanraj's engineering projects database:\n\n1. Canopy (AGRISENSE): Global satellite multispectral NDVI & IoT vegetation health monitor deployed live on Vercel.\n2. AI-DAX Lite: Next-gen OS process scheduling simulator powered by LinUCB Contextual Multi-Armed Bandits for zero CPU starvation.\n3. Attendance BLE Platform: Hardware-anchored Bluetooth Low Energy beacon proximity validation system.\n4. Graph-Theoretic Friend Recommendation: B.Tech Research Expo 23 paper implementing Adamic-Adar and Jaccard similarity matrices.\n5. Pharmaceutical Evergreening Engine: Strict ANSI C with binary serialized database & Levenshtein metric fuzzy search.\n6. Autonomous Patrol Robot: Obstacle avoidance rover with smoke/gas telemetry and MicroSD flash persistence.\n\nAll source code is publicly accessible on his GitHub: https://github.com/priyanrajj-hub`;
+    return `At your service, Sir. Accessing Priyanraj's engineering projects database:\n\n1. Royals Intelligence OS: Official Rajasthan Royals SupeRR Selector S2 platform delivering match pressure analytics, AI copilot, and 3D WebGL dashboard (deployed on Vercel with 15 Pytests).\n2. AGRISENSE: Global satellite multispectral NDVI & IoT vegetation health monitor with conformal prediction.\n3. APAAR-Verify: AICTE student academic ID verification & governance platform (SIH 2026 Idea ID 225558).\n4. Low-Cost Battery EIS Rig: INR 2,500 ($30) low-frequency electrochemical impedance analyzer with Random Forest SoH estimation.\n5. ⟨Φ⁺⟩ QT-1.6 Quantum Simulator: RIT Quant-A-Thon Bell-state entanglement and CHSH inequality simulator with Qiskit.\n6. BLE Campus Attendance Platform: Bluetooth Low Energy attendance architecture with security auditing.\n7. J.A.R.V.I.S. Stock Market Agent: Quantitative finance & algorithmic market intelligence with Gemini API.\n8. AI-DAX Lite: Next-gen OS process scheduling simulator powered by LinUCB Contextual Bandits for zero CPU starvation.\n\nAll source code is publicly accessible on his GitHub: https://github.com/priyanrajj-hub`;
   }
 
   // 2. Education & Degrees Query
