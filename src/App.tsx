@@ -16,6 +16,7 @@ import { AiVoiceAssistant } from './components/AiVoiceAssistant';
 import { Terminal, Shield, ArrowUp, Mail, Code2, FileText } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './components/BrandIcons';
 import { PERSONAL_INFO } from './data/portfolioData';
+import { getResumeUrl, RESUME_FILENAME } from './utils/resume';
 
 export function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -190,10 +191,10 @@ export function App() {
                 <Mail className="w-4 h-4" />
               </a>
               <a
-                href="/resume.pdf?v=20261016"
+                href={getResumeUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                download="Priyanraj_J_Resume.pdf"
+                download={RESUME_FILENAME}
                 className="px-3 py-2 rounded-xl bg-[#10121a] hover:bg-[#171a25] text-[#9a9aa8] hover:text-[#ffb703] border border-white/[0.08] hover:border-[#ffb703]/40 transition flex items-center gap-1.5 text-xs font-mono"
                 aria-label="Download Resume PDF"
                 title="Download Resume (PDF)"

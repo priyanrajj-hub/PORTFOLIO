@@ -5,6 +5,7 @@ import {
   Palette
 } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS_DATA, CODING_PROFILES } from '../data/portfolioData';
+import { getResumeUrl } from '../utils/resume';
 
 interface TerminalOutput {
   command: string;
@@ -255,7 +256,7 @@ export const InteractiveTerminal: React.FC = () => {
       }
 
       case 'resume':
-        window.open('/resume.pdf?v=20261016', '_blank');
+        window.open(getResumeUrl(), '_blank');
         res = (
           <div className="text-xs font-mono py-1 text-emerald-400">
             ✔ Opening Priyanraj_Resume.pdf in a new browser tab...

@@ -1,18 +1,18 @@
 import type { Project, Certification, RoadmapItem, EducationItem, CodingProfile, ExperienceItem, HackathonItem } from '../types';
 
 export const PERSONAL_INFO = {
-  name: 'Priyanraj. J',
-  headline: 'B.Tech CCE @ Amrita Vishwa Vidyapeetham | BS Data Science @ IIT Madras | BS DSAI @ IIT Guwahati | AI Research | Machine Learning | Python | Open Source | IEEE | Investor',
-  title: 'AI & Data Science Enthusiast | Systems Software Engineer',
+  name: 'Priyanraj J',
+  headline: 'B.Tech CCE @ Amrita Vishwa Vidyapeetham | BS Data Science @ IIT Madras | BS DSAI @ IIT Guwahati | AI, Data Science & Embedded Systems | Open Source | IEEE',
+  title: 'AI, Data Science & Embedded Systems Engineer',
   institutionPrimary: 'Amrita Vishwa Vidyapeetham',
   campus: 'Chennai Campus',
   department: 'Computer and Communication Engineering (CCE)',
-  location: 'Tiruvallur, Tamil Nadu, India',
+  location: 'Chennai, Tamil Nadu, India',
   connections: '500+ connections',
   targetHorizon: '2025 – 2029',
   currentRole: 'Webmaster @ IEEE Amrita Chennai',
   isOpenToWork: true,
-  bio: 'Second Year Engineering Undergraduate pursuing concurrent multi-degree specialization across Amrita Vishwa Vidyapeetham, IIT Madras, and IIT Guwahati. Active Webmaster at IEEE Amrita Chennai and active contributor to CAMHI & DREAM societies.',
+  bio: 'First-Year Engineering Undergraduate pursuing concurrent multi-degree specialization across Amrita Vishwa Vidyapeetham, IIT Madras, and IIT Guwahati. Systems builder bridging sensor hardware, machine learning pipelines, and cloud dashboards.',
   quote: '"Learning relentlessly. Building consistently. Growing every day."',
   links: {
     github: 'https://github.com/priyanrajj-hub',
@@ -35,7 +35,7 @@ export const PERSONAL_INFO = {
     { label: 'Hardware Rig', value: 'ASUS TUF Workstation' },
     { label: 'CPU Architecture', value: 'Intel Core i7 HX Series' },
     { label: 'GPU Accelerator', value: 'NVIDIA Dedicated GPU' },
-    { label: 'Node Coordinate', value: 'Tiruvallur, Tamil Nadu (UTC +5:30)' },
+    { label: 'Node Coordinate', value: 'Chennai, Tamil Nadu (UTC +5:30)' },
   ],
 };
 
