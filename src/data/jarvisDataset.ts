@@ -36,68 +36,69 @@ Priyanraj is concurrently pursuing three rigorous academic programs across premi
 - Active Leadership @ CAMHI (Center for AI in Medicine & Health Informatics) & DREAM (Robotics & Automation) technical societies at Amrita.
 - Python Developer Intern @ CodeAlpha (June – July 2026): Engineered intent-normalized conversational rule engines, NLP preprocessing pipelines, and clean modular code architectures.
 
-4. 9 FLAGSHIP ENGINEERED SYSTEMS & REPOSITORIES:
-1. Canopy (AGRISENSE) — Global Satellite & IoT Vegetation Health Monitor
-   - Tech: Python, Computer Vision, Satellite Telemetry, Multispectral NDVI, Next.js, Vercel
-   - Repo: https://github.com/priyanrajj-hub/smart-plant-health-monitoring-using-solar-images
-   - Live Demo: https://smart-plant-health-monitoring-using-solar-images-82n-7gkgfmu7i.vercel.app
-   - Architecture: Integrates AGRISENSE IoT ground sensor telemetry with satellite multispectral imagery to calculate real-time NDVI vegetation indices and drought risk forecasting.
+4. FLAGSHIP ENGINEERED SYSTEMS & REPOSITORIES:
+1. AGRISENSE — Smart Plant Health Monitoring (Satellite & Sensor Data)
+   - Tech: Python, ESP32, Sentinel Hub, FDC1004 Capacitive Sensing, scikit-learn, Conformal Prediction, Vercel
+   - Architecture: Dual-tier crop stress detection integrating field-level Sentinel Hub NDVI satellite time series with in-situ ESP32 capacitive sensing for leaf dielectric moisture signals. 3-class classifier with conformal prediction for statistically calibrated confidence sets, backed by 7 merged MLOps validation tests and IEEE methodology paper. SIH 2026 pitch deck.
 
-2. AI-DAX Lite — AI-Driven OS Process Scheduling Simulator (Capstone Project)
+2. Low-Cost Electrochemical Impedance Spectroscopy (EIS) Rig for Li-Ion Batteries
+   - Tech: Python, ESP32, AD9833 Waveform Generator, ADS1115 ADC, scikit-learn, Random Forest
+   - Architecture: Affordable (~INR 2,500 / $30) low-frequency EIS demonstrator predicting battery State of Health (SoH) and detecting internal short-circuit signatures from dendrite growth and SEI-layer thickening that voltage checks miss. Open-sourced under MIT license.
+
+3. APAAR-Verify — Student Academic ID Verification Platform
+   - Tech: React 19, TypeScript, Node.js, AI/ML, Cloud Firestore, Vercel
+   - Architecture: Official Smart India Hackathon 2026 platform (SIH Idea ID 225558, AICTE Academic ID Verification problem statement in the AI/ML & Cloud category). Priyanraj is Team Leader for Team META MONKEY, leading system design, verification pipelines, and cloud deployment.
+
+4. BLE Campus Attendance Platform with Automated Security Hardening
+   - Tech: Flutter, Dart, Firebase (Firestore, Auth), BLE 5.0, GitHub Actions CI/CD
+   - Architecture: Campus-wide Bluetooth Low Energy attendance tracking platform. Conducted deep vulnerability auditing: patched privilege escalation, self-approval bypasses, PII leakage, and UID truncation. Added automated APK static analysis and CI/CD pipelines.
+
+5. Ada — 3D Holographic AI Companion & Financial Market Analyst
+   - Tech: React 19, Three.js, VRM Avatar, Zustand, FastAPI, Web Scraping API, Conversational Memory
+   - Architecture: Full-stack interactive companion with a 3D VRM avatar supporting real-time facial expressions, morph targets, custom shaders, and glassmorphic HUD. Implemented a web scraper API that extracts tabular financial data, coupled with an episodic memory engine.
+
+6. MarketMind — AI Quantitative Market Analyser & Pedagogical Platform
+   - Tech: FastAPI, Streamlit, LightGBM, RAG Pipeline, Walk-Forward Validation, Python
+   - Architecture: Algorithmic trading analysis and tutoring suite powered by LightGBM and a RAG-based teaching engine, backed by 10 automated test suites. Rigorous walk-forward out-of-sample backtesting on NIFTY 50, SPY, and BTC-USD.
+
+7. Campus Helpdesk Management System & 3D Memory Visualizer
+   - Tech: C (Strict ANSI), Pointers, Dynamic Linked Lists, Three.js, WebGL 3D, Vercel
+   - Architecture: Dynamic FIFO queue in C with pointer manipulation, request ID indexing, and O(N) search for lab/network routing. Paired with an interactive 3D WebGL pointer-memory visualizer deployed on Vercel.
+
+8. AI-DAX Lite — AI-Driven OS Process Scheduling Simulator (Capstone Project)
    - Tech: C / C++, LinUCB Contextual Multi-Armed Bandit algorithm, POSIX process simulation, dynamic telemetry
-   - Repo: https://github.com/priyanrajj-hub/operatingsystemsprojectcapstone
    - Architecture: Replaces static Round-Robin/SJF schedulers with Reinforcement Learning (LinUCB) to predict workload bursts and dynamically adjust time quantum for zero CPU starvation.
 
-3. Attendance BLE Platform (Proximity Micro-Broadcaster)
-   - Tech: Embedded C, Bluetooth Low Energy (BLE 5.0 Core), Android/ESP32, RSSI distance filtering
-   - Repo: https://github.com/priyanrajj-hub/attendance-ble-platform
-   - Architecture: Hardware-anchored proximity validation establishing microsecond handshakes between student beacons and faculty receiver hubs for tamper-proof attendance.
+9. Interactive 3D Systems Engineering Portfolio & J.A.R.V.I.S. Mainframe
+   - Tech: React 19, TypeScript, Three.js, Tailwind v4, Vercel Edge Serverless, GitHub Actions
+   - Architecture: High-performance portfolio with Three.js 3D core, dual-persona voice assistant, shell emulator, and zero-leakage Vercel edge proxy.
 
-4. Graph-Theoretic Friend Recommendation System (Research Expo 23)
-   - Tech: C++, Graph Algorithms, Adamic-Adar Index, Jaccard Similarity, Common Neighbors, BFS
-   - Repo: https://github.com/priyanrajj-hub/DATASTRUCCTURE-RESEARCHEXPO-PROBNO-23
-   - Architecture: Scalable graph traversal and topological clustering on relational social graph datasets for link prediction presented at B.Tech Research Expo 23.
+10. Smart Autonomous Patrol Robot Architecture
+    - Tech: Embedded C, Arduino/ESP32, Ultrasonic Sensor Array, MQ Gas Sensors, MicroSD Logging
+    - Architecture: Mobile autonomous security rover with real-time obstacle avoidance, hazardous smoke/gas threshold detection, and telemetry flash persistence.
 
-5. Pharmaceutical Evergreening Detection & Management Engine
-   - Tech: Strict ANSI C, Levenshtein Dynamic Programming edit distance, Serialized Binary I/O, Struct indexing
-   - Repo: https://github.com/priyanrajj-hub/PORTFOLIO
-   - Architecture: Anti-evergreening patent registry preventing pharmaceutical monopoly extensions through sub-millisecond fuzzy search and binary record persistence.
+11. Student Data Management Engine (CLI)
+    - Tech: Python 3, CLI Architecture, CSV streaming, automated rollback backups (~1,200 lines).
 
-6. Smart Autonomous Patrol Robot Architecture
-   - Tech: Embedded C, Arduino/ESP32, Ultrasonic Sensor Array, MQ Gas Sensors, MicroSD Logging
-   - Repo: https://github.com/priyanrajj-hub/ardiuno-and-canopy2
-   - Architecture: Mobile autonomous security rover with real-time obstacle avoidance, hazardous smoke/gas threshold detection, and telemetry flash persistence.
+12. Multi-Sensor Environmental Telemetry Hub
+    - Tech: Arduino, ESP32, Flask, SQLite, 7 discrete sensors (DHT11, gas, rain, light, sound, IR, ultrasonic).
 
-7. Student Data Management Engine (CLI)
-   - Tech: Python 3, CLI Architecture, CSV streaming, automated rollback backups
-   - Repo: https://github.com/priyanrajj-hub/student-management-system-python
-
-8. CodeAlpha Intent-Normalized Conversational Engine
-   - Tech: Python, NLP tokenization, rule-based classification, clean architecture
-   - Repo: https://github.com/priyanrajj-hub/CodeAlpha_BasicChatbot-
-
-9. Mahābhārata: Adaptive Digital Mastery (ADM) Platform
-   - Tech: Python, Mathematical Optimization Modeling, Automated CI/CD Pipelines
-   - Repo: https://github.com/priyanrajj-hub/MAOM-PROJECT-2-ADM
-
-5. 11 VERIFIED LICENSES & CERTIFICATIONS:
-1. Google Cloud: Introduction to Generative AI (Credential ID: 24926260, Issued Jun 2026)
-2. ORACLE: Databases for Developers: Foundations (SQL, Relational Architecture, Issued Aug 2026)
-3. Udemy: Basics of Automotive Electronics (ECU, CAN Bus communication, OBD-II, Issued 2026)
-4. Be10x: AI Tools & Productivity Workshop (Credential ID: 0270772f-3809-4400-b29b-1e1c61cd09971350694, Issued May 2026)
-5. Infosys Springboard: C Programming Language & Computational Problem Solving (Issued Mar 2026)
-6. NPTEL / Swayam: Introduction to Operating Systems (IIT Kharagpur)
-7. NPTEL / Swayam: The Joy of Computing Using Python (IIT Ropar)
-8. NPTEL / Swayam: Developing Soft Skills and Personality (IIT Kanpur)
-9. NPTEL / Swayam: English Language for Competitive Exams (IIT Madras)
-10. IEEE Member: IEEE Madras Section & IEEE Circuits and Systems Society (CAS)
-11. IEEE Amrita Chennai Student Branch: Official Webmaster Appointment
-
-6. HACKATHONS & COMPETITIVE ARENAS:
-- SYSTEM SIEGE HACKATHON: Finalist in cybersecurity, kernel defense, and memory fault testing.
-- ETHOS HACKATHON: Rapid software prototyping and high-velocity engineering under tight time constraints.
-- FEDEX SMART HACKATHON: Intelligent logistics routing, dispatch heuristics, and IoT telemetry validation.
-- MEDHA SPRINT & QUIZ: Amrita & Unstop national algorithmic speed contest.
+5. VERIFIED LICENSES, CERTIFICATIONS & COMPETITIONS:
+1. Smart India Hackathon 2026: Team Leader (Team META MONKEY), Idea ID 225558 (APAAR-Verify & AGRISENSE)
+2. RIT Quant-A-Thon 2026: Quantum Entanglement Simulation (Qiskit)
+3. National Road Safety Hackathon 2026 (IIT Madras): DriveLegal (AI chatbot) & RoadWatch (road vision)
+4. System Siege Hackathon (PS-005): Defacement Detection & Formal Vulnerability Report
+5. Engineering Shark Tank: Hardware Demonstrator (IEEE CASS & SPS Amrita)
+6. Business Competitions: LEGO India (IIT BHU), Futurepreneurs 2026, Sundaram Pitch Fest
+7. Google Cloud: Introduction to Generative AI (Credential ID: 24926260)
+8. ORACLE: Databases for Developers: Foundations (SQL, Relational Architecture)
+9. Udemy: Basics of Automotive Electronics (ECU, CAN Bus communication)
+10. Be10x: AI Tools & Productivity Workshop (Credential ID: 0270772f-3809-4400-b29b-1e1c61cd09971350694)
+11. Infosys Springboard: C Programming Language & Computational Problem Solving
+12. NPTEL / Swayam: Introduction to Operating Systems (IIT Kharagpur)
+13. NPTEL / Swayam: The Joy of Computing Using Python (IIT Ropar)
+14. IEEE Global: Member, Circuits and Systems Society (CAS)
+15. IEEE Amrita Chennai Student Branch: Official Webmaster Appointment
 - Competitive Coding: LeetCode (@PRIYANRAJ, 150+ problems solved across arrays, trees, dynamic programming), Codeforces (@user_733863963), AtCoder, HackerRank.
 
 BEHAVIORAL RULES:

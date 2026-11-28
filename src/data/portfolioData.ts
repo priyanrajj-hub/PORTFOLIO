@@ -64,16 +64,40 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
 
 export const HACKATHONS_DATA: HackathonItem[] = [
   {
-    name: 'SYSTEM SIEGE HACKATHON',
-    organizer: 'Competitive Technical Arena',
-    description: 'Advanced cybersecurity, low-level systems defense, and architectural fault testing.',
-    status: 'Verified Participant',
+    name: 'SMART INDIA HACKATHON 2026 (SIH)',
+    organizer: 'Ministry of Education & AICTE',
+    description: 'Team Leader (META MONKEY) on APAAR-Verify platform (Idea ID 225558) and AGRISENSE satellite/sensor capstone pitch.',
+    status: 'Team Leader',
   },
   {
-    name: 'ETHOS HACKATHON',
-    organizer: 'National Engineering Platform',
-    description: 'Innovative software prototyping, rapid MVP building, and collaborative engineering under high-time constraints.',
-    status: 'Verified Participant',
+    name: 'RIT QUANT-A-THON 2026',
+    organizer: 'RIT & Qiskit Quantum Community',
+    description: 'Built Qiskit quantum entanglement simulation and correlation statistical measurement platform with web deployment.',
+    status: 'Finalist & Builder',
+  },
+  {
+    name: 'NATIONAL ROAD SAFETY HACKATHON 2026',
+    organizer: 'IIT Madras (RBDI / CoE)',
+    description: 'Engineered DriveLegal (traffic-law conversational AI) and RoadWatch (real-time road-quality computer vision & telemetry).',
+    status: 'Verified Finalist',
+  },
+  {
+    name: 'SYSTEM SIEGE HACKATHON (PS-005)',
+    organizer: 'Competitive Technical Arena',
+    description: 'Architected defacement detection platform; diagnosed CORS and auth vulnerabilities and published formal security report.',
+    status: 'Security Auditor',
+  },
+  {
+    name: 'ENGINEERING SHARK TANK',
+    organizer: 'IEEE CASS & SPS Amrita Chennai',
+    description: 'Pitched and demonstrated embedded edge sensing hardware prototype to faculty and industry investor jury.',
+    status: 'Hardware Demonstrator',
+  },
+  {
+    name: 'BUSINESS CASE COMPETITIONS',
+    organizer: 'IIT BHU, Futurepreneurs & Sundaram',
+    description: 'LEGO India market-entry strategy (IIT BHU); Futurepreneurs 2026 Rajneeti; Sundaram Pitch Fest propensity model.',
+    status: 'Verified Competitor',
   },
   {
     name: 'FEDEX SMART HACKATHON',
@@ -82,9 +106,9 @@ export const HACKATHONS_DATA: HackathonItem[] = [
     status: 'Verified Participant',
   },
   {
-    name: 'MEDHA SPRINT & QUIZ',
-    organizer: 'Amrita Vishwa Vidyapeetham & Unstop',
-    description: 'Algorithmic speed contest and technical conceptual problem solving sprint.',
+    name: 'ETHOS HACKATHON',
+    organizer: 'National Engineering Platform',
+    description: 'Innovative software prototyping, rapid MVP building, and collaborative engineering under high-time constraints.',
     status: 'Verified Participant',
   },
 ];
