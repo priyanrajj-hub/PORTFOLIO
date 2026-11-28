@@ -30,78 +30,82 @@ class NumberedCanvas(canvas.Canvas):
 
     def draw_footer(self, page_count):
         self.saveState()
-        self.setFont("Helvetica", 7.5)
-        self.setFillColor(colors.HexColor("#64748B"))
+        self.setFont("Times-Roman", 8)
+        self.setFillColor(colors.HexColor("#475569"))
         
         # Header on page 2+
         if self._pageNumber > 1:
-            self.drawString(32, 814, "PRIYANRAJ J — Curriculum Vitae")
-            self.drawRightString(A4[0] - 32, 814, "AI, Data Science & Embedded Systems")
+            self.drawString(36, 814, "PRIYANRAJ J - Curriculum Vitae")
+            self.drawRightString(A4[0] - 36, 814, "AI, Data Science & Embedded Systems")
             self.setStrokeColor(colors.HexColor("#CBD5E1"))
             self.setLineWidth(0.5)
-            self.line(32, 808, A4[0] - 32, 808)
+            self.line(36, 808, A4[0] - 36, 808)
         
         # Footer
         footer_text = f"Page {self._pageNumber} of {page_count}"
-        self.drawRightString(A4[0] - 32, 16, footer_text)
-        self.drawString(32, 16, "Priyanraj J | priyanrajj@gmail.com | Portfolio: priyanrajj-hub.github.io/PORTFOLIO")
+        self.drawRightString(A4[0] - 36, 16, footer_text)
+        self.drawString(36, 16, "Priyanraj J | priyanrajj@gmail.com | Portfolio: priyanrajj-hub.github.io/PORTFOLIO")
         self.setStrokeColor(colors.HexColor("#CBD5E1"))
         self.setLineWidth(0.5)
-        self.line(32, 25, A4[0] - 32, 25)
+        self.line(36, 25, A4[0] - 36, 25)
         self.restoreState()
 
 def build_pdf(filename):
     doc = SimpleDocTemplate(
         filename,
         pagesize=A4,
-        leftMargin=32,
-        rightMargin=32,
+        leftMargin=36,
+        rightMargin=36,
         topMargin=26,
         bottomMargin=28
     )
 
     styles = getSampleStyleSheet()
+    styles['Normal'].fontName = 'Times-Roman'
+    styles['Normal'].fontSize = 8.5
+    styles['Normal'].leading = 11
 
-    # Colors
-    c_primary = colors.HexColor("#0F172A")    # Deep Slate
-    c_accent = colors.HexColor("#B45309")     # Deep Amber
-    c_body = colors.HexColor("#1E293B")       # Dark Charcoal
-    c_muted = colors.HexColor("#475569")      # Slate
+    # Colors - Clean ATS Monochrome / Classical High-Contrast
+    c_primary = colors.HexColor("#0F172A")    # Pure Deep Charcoal/Black
+    c_accent = colors.HexColor("#1E293B")     # Dark Slate Rule
+    c_body = colors.HexColor("#0F172A")       # High ATS Contrast
+    c_muted = colors.HexColor("#334155")      # Muted Dark Slate
+    c_link = colors.HexColor("#0F172A")       # Standard link color
 
-    # Typography styles
+    # Typography styles - Universal Times New Roman
     name_style = ParagraphStyle(
         'NameStyle',
         parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=18,
-        leading=21,
+        fontName='Times-Bold',
+        fontSize=19,
+        leading=22,
         textColor=c_primary
     )
 
     title_style = ParagraphStyle(
         'TitleStyle',
         parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=9.5,
-        leading=12,
-        textColor=c_accent
+        fontName='Times-Bold',
+        fontSize=10,
+        leading=13,
+        textColor=c_primary
     )
 
     contact_style = ParagraphStyle(
         'ContactStyle',
         parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=8,
-        leading=11,
+        fontName='Times-Roman',
+        fontSize=8.5,
+        leading=11.5,
         textColor=c_muted
     )
 
     section_heading = ParagraphStyle(
         'SectionHeading',
         parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=10,
-        leading=12,
+        fontName='Times-Bold',
+        fontSize=10.5,
+        leading=13,
         textColor=c_primary,
         spaceBefore=5,
         spaceAfter=2,
@@ -111,37 +115,37 @@ def build_pdf(filename):
     subheading_style = ParagraphStyle(
         'Subheading',
         parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=9,
-        leading=11.5,
+        fontName='Times-Bold',
+        fontSize=9.5,
+        leading=12,
         textColor=c_primary
     )
 
     subheading_right = ParagraphStyle(
         'SubheadingRight',
         parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=8.5,
-        leading=11.5,
-        textColor=c_accent,
+        fontName='Times-Bold',
+        fontSize=9,
+        leading=12,
+        textColor=c_primary,
         alignment=2
     )
 
     meta_style = ParagraphStyle(
         'MetaStyle',
         parent=styles['Normal'],
-        fontName='Helvetica-Oblique',
-        fontSize=8,
-        leading=10,
+        fontName='Times-Italic',
+        fontSize=8.5,
+        leading=10.5,
         textColor=c_muted
     )
 
     body_style = ParagraphStyle(
         'BodyStyle',
         parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=8,
-        leading=10.5,
+        fontName='Times-Roman',
+        fontSize=8.5,
+        leading=11,
         textColor=c_body,
         spaceAfter=1.5
     )
@@ -149,20 +153,31 @@ def build_pdf(filename):
     bullet_style = ParagraphStyle(
         'BulletStyle',
         parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=8,
-        leading=10.5,
+        fontName='Times-Roman',
+        fontSize=8.5,
+        leading=11,
         textColor=c_body,
-        leftIndent=10,
-        firstLineIndent=-10,
+        leftIndent=11,
+        firstLineIndent=-11,
         spaceAfter=1.5
+    )
+
+    keyword_style = ParagraphStyle(
+        'KeywordStyle',
+        parent=styles['Normal'],
+        fontName='Times-Roman',
+        fontSize=7,
+        leading=8.5,
+        textColor=colors.HexColor("#64748B"),  # Readable subtle slate
+        leftIndent=0,
+        spaceBefore=2
     )
 
     story = []
 
     def section_divider(title):
         p = Paragraph(title.upper(), section_heading)
-        hr = HRFlowable(width="100%", thickness=0.8, color=c_accent, spaceBefore=1, spaceAfter=3)
+        hr = HRFlowable(width="100%", thickness=0.8, color=c_primary, spaceBefore=1, spaceAfter=3)
         return [p, hr]
 
     # --- HEADER ---
@@ -173,11 +188,11 @@ def build_pdf(filename):
     
     contacts_html = (
         '<b>Location:</b> Chennai, Tamil Nadu, India &nbsp;|&nbsp; '
-        '<b>Email:</b> <a href="mailto:priyanrajj@gmail.com" color="#B45309"><u>priyanrajj@gmail.com</u></a><br/>'
-        '<b>Portfolio:</b> <a href="https://priyanrajj-hub.github.io/PORTFOLIO/" color="#B45309"><u>priyanrajj-hub.github.io/PORTFOLIO</u></a> &nbsp;|&nbsp; '
-        '<b>LinkedIn:</b> <a href="https://linkedin.com/in/priyanraj" color="#B45309"><u>linkedin.com/in/priyanraj</u></a><br/>'
-        '<b>GitHub:</b> <a href="https://github.com/priyanrajj-hub" color="#B45309"><u>github.com/priyanrajj-hub</u></a> &nbsp;|&nbsp; '
-        '<b>LeetCode:</b> <a href="https://leetcode.com/PRIYANRAJ" color="#B45309"><u>leetcode.com/PRIYANRAJ</u></a>'
+        '<b>Email:</b> <a href="mailto:priyanrajj@gmail.com" color="#0F172A"><u>priyanrajj@gmail.com</u></a><br/>'
+        '<b>Portfolio:</b> <a href="https://priyanrajj-hub.github.io/PORTFOLIO/" color="#0F172A"><u>priyanrajj-hub.github.io/PORTFOLIO</u></a> &nbsp;|&nbsp; '
+        '<b>LinkedIn:</b> <a href="https://linkedin.com/in/priyanraj" color="#0F172A"><u>linkedin.com/in/priyanraj</u></a><br/>'
+        '<b>GitHub:</b> <a href="https://github.com/priyanrajj-hub" color="#0F172A"><u>github.com/priyanrajj-hub</u></a> &nbsp;|&nbsp; '
+        '<b>LeetCode:</b> <a href="https://leetcode.com/PRIYANRAJ" color="#0F172A"><u>leetcode.com/PRIYANRAJ</u></a>'
     )
     header_right = [
         Paragraph(contacts_html, contact_style)
@@ -185,7 +200,7 @@ def build_pdf(filename):
 
     header_table = Table(
         [[header_left, header_right]],
-        colWidths=[240, A4[0] - 64 - 240]
+        colWidths=[240, A4[0] - 72 - 240]
     )
     header_table.setStyle(TableStyle([
         ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
@@ -203,8 +218,8 @@ def build_pdf(filename):
         "First-year B.Tech Computer and Communication Engineering student at Amrita Vishwa Vidyapeetham, Chennai, "
         "concurrently pursuing two online BS degrees in <b>Data Science &amp; Applications (IIT Madras)</b> and "
         "<b>Data Science &amp; AI (IIT Guwahati)</b>. Interdisciplinary systems engineer building complete, verifiable solutions: "
-        "custom sensor hardware (ESP32/capacitive/EIS), resilient data pipelines (Sentinel Hub satellite time series), "
-        "statistically calibrated machine learning (conformal prediction), tested backends, and deployed cloud dashboards. "
+        "custom sensor hardware (ESP32, capacitive sensing, EIS), resilient data pipelines (Sentinel Hub satellite time series), "
+        "statistically calibrated machine learning (conformal prediction), thoroughly tested backends, and deployed cloud dashboards. "
         "Team Leader for Smart India Hackathon 2026 (Team META MONKEY) and active IEEE contributor. "
         "Seeking a <b>Summer 2027 Internship</b> in AI/ML, Data Science, Embedded Systems, or Software Engineering."
     )
@@ -217,7 +232,7 @@ def build_pdf(filename):
     edu_items = [
         (
             "Amrita Vishwa Vidyapeetham, Chennai Campus",
-            "2025 – 2029 (Expected)",
+            "2025 - 2029 (Expected)",
             "B.Tech in Computer and Communication Engineering (CCE)",
             "Coursework: Data Structures, Numerical Methods (23MAT210), Chemistry (Battery Design, Electrochemistry, XRD), Capstone (ADP)"
         ),
@@ -239,7 +254,7 @@ def build_pdf(filename):
         t = Table(
             [[Paragraph(inst, subheading_style), Paragraph(period, subheading_right)],
              [Paragraph(degree, meta_style), Paragraph("", subheading_right)]],
-            colWidths=[380, A4[0] - 64 - 380]
+            colWidths=[380, A4[0] - 72 - 380]
         )
         t.setStyle(TableStyle([
             ('VALIGN', (0,0), (-1,-1), 'TOP'),
@@ -272,7 +287,7 @@ def build_pdf(filename):
 
     projects = [
         {
-            "name": "AGRISENSE – Multi-Layer Smart Plant Health Monitoring",
+            "name": "AGRISENSE - Multi-Layer Smart Plant Health Monitoring",
             "meta": "Capstone (ADP) | Team of 3 (Mentor: Dr. Gayathri M) | Python, ESP32, Sentinel Hub, scikit-learn, Vercel",
             "bullets": [
                 "Engineered a two-layer plant stress detection system: macro field-level Sentinel Hub NDVI satellite time series coupled with an in-situ ESP32 edge node utilizing FDC1004 capacitive sensing for leaf dielectric moisture signals.",
@@ -285,13 +300,13 @@ def build_pdf(filename):
             "name": "Low-Cost Electrochemical Impedance Spectroscopy (EIS) Rig for Li-Ion Batteries",
             "meta": "Chemistry Capstone | Open Source (MIT) | Python, ESP32, AD9833, ADS1115, scikit-learn",
             "bullets": [
-                "Architected a ₹2,500 ($30) low-frequency EIS hardware demonstrator pairing an ESP32 with an AD9833 programmable waveform generator and ADS1115 16-bit ADC, reducing test bench costs by 90%+.",
+                "Architected an affordable INR 2,500 ($30) low-frequency EIS hardware demonstrator pairing an ESP32 with an AD9833 programmable waveform generator and ADS1115 16-bit ADC, reducing test bench costs by 90%+.",
                 "Developed a Random Forest pipeline analyzing frequency-dependent impedance response to estimate Battery State of Health (SoH) and isolate internal short-circuit signatures from dendrite growth and SEI-layer thickening.",
                 "Published hardware schematics, firmware, and Python analytics open-source to democratize battery degradation research."
             ]
         },
         {
-            "name": "APAAR-Verify – Student Academic ID Verification Platform",
+            "name": "APAAR-Verify - Student Academic ID Verification Platform",
             "meta": "Smart India Hackathon 2026 | Team Leader, META MONKEY | AI/ML, Cloud, React, Vercel",
             "bullets": [
                 "Leading team META MONKEY for SIH 2026 (Idea ID 225558, AICTE Academic ID Verification problem statement in the AI/ML &amp; Cloud category).",
@@ -308,7 +323,7 @@ def build_pdf(filename):
             ]
         },
         {
-            "name": "Ada – 3D Holographic AI Companion & Financial Market Analyst",
+            "name": "Ada - 3D Holographic AI Companion & Financial Market Analyst",
             "meta": "Full-Stack AI Project | React 19, Three.js, VRM Avatar, Zustand, Web Scraping API",
             "bullets": [
                 "Built full-stack interactive companion featuring a 3D VRM avatar with real-time facial expressions, morph targets, custom shaders, and glassmorphic HUD.",
@@ -316,7 +331,7 @@ def build_pdf(filename):
             ]
         },
         {
-            "name": "MarketMind – AI Quantitative Market Analyser & Pedagogical Platform",
+            "name": "MarketMind - AI Quantitative Market Analyser & Pedagogical Platform",
             "meta": "Algorithmic Platform | FastAPI, Streamlit, LightGBM, RAG Pipeline, Walk-Forward Validation",
             "bullets": [
                 "Developed quantitative trading analysis and tutoring suite powered by LightGBM and a RAG-based algorithmic teacher, validated by 10 passing automated test suites.",
@@ -347,7 +362,7 @@ def build_pdf(filename):
             Paragraph(p["meta"], meta_style)
         ]
         for b in p["bullets"]:
-            p_story.append(Paragraph(f"• {b}", bullet_style))
+            p_story.append(Paragraph(f"&bull; {b}", bullet_style))
         p_story.append(Spacer(1, 2))
         story.append(KeepTogether(p_story))
 
@@ -362,7 +377,7 @@ def build_pdf(filename):
         ("Engineering Shark Tank (Amrita IEEE CASS/SPS)", "Hardware Demonstrator: Pitched embedded edge sensing hardware prototype to faculty and industry jury.")
     ]
     for title, desc in hackathons:
-        story.append(Paragraph(f"• <b>{title}:</b> {desc}", bullet_style))
+        story.append(Paragraph(f"&bull; <b>{title}:</b> {desc}", bullet_style))
     story.append(Spacer(1, 2))
 
     # --- LEADERSHIP, OPEN SOURCE & ACTIVITIES ---
@@ -374,7 +389,24 @@ def build_pdf(filename):
         ("Competitive Programming:", "Active algorithmic problem solving on LeetCode (leetcode.com/PRIYANRAJ), Codeforces, and AtCoder with focus on data structures and graph algorithms.")
     ]
     for role, detail in activities:
-        story.append(Paragraph(f"• <b>{role}</b> {detail}", bullet_style))
+        story.append(Paragraph(f"&bull; <b>{role}</b> {detail}", bullet_style))
+    story.append(Spacer(1, 2))
+
+    # --- ATS TECHNICAL KEYWORD INDEX (CORE COMPETENCY TAXONOMY) ---
+    story.extend(section_divider("Core Competency & Technical Keyword Index"))
+    ats_keywords = (
+        "<b>Indexed Technologies &amp; Competencies for ATS Parsing:</b> "
+        "Artificial Intelligence, Machine Learning, Deep Learning, Embedded Systems, Internet of Things (IoT), TinyML, Edge AI, "
+        "ESP32, Arduino, Microcontroller Firmware, Electrochemical Impedance Spectroscopy (EIS), Capacitive Sensing, FDC1004, "
+        "AD9833 Signal Generator, ADS1115 ADC, Analog Sensors, Circuit Prototyping, Conformal Prediction, Random Forest, LightGBM, "
+        "scikit-learn, Sentinel Hub, Satellite Remote Sensing, NDVI Time Series, Walk-Forward Validation, Model Evaluation, MLOps, "
+        "Python, C, C++, JavaScript, TypeScript, Dart, SQL, React 19, Three.js, VRM Shaders, Flutter, FastAPI, Flask, Streamlit, "
+        "Node.js, RESTful APIs, Firebase, Cloud Firestore, Firebase Authentication, SQLite, Linux Shell, Git, GitHub Actions CI/CD, "
+        "Vercel Deployment, Automated Testing, Security Auditing, Role-Based Access Control (RBAC), Data Structures and Algorithms, "
+        "FIFO Queues, Dynamic Linked Lists, Graph Traversal, CPU Scheduling Algorithms, Quantum Entanglement Simulation (Qiskit), "
+        "Smart India Hackathon 2026, IEEE Active Member, LeetCode Problem Solving."
+    )
+    story.append(Paragraph(ats_keywords, keyword_style))
 
     doc.build(story, canvasmaker=NumberedCanvas)
     print(f"Resume generated successfully at {filename}")
