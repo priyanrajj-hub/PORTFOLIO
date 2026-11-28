@@ -67,6 +67,10 @@
       ]
     }
     </script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-XKyaHtl9-B71M2wj3.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-react-UdrjRZvf-C1eSYXPA.js">
+    <script type="module" crossorigin src="./assets/index-CcU6Cp00.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BaR6NNPE.css">
   </head>
   <body class="selection:bg-[#ffb703]/30 selection:text-[#ffb703]">
     <!-- Accessibility Skip to Main Content Link -->
@@ -89,6 +93,11 @@
     </noscript>
 
     <div id="root"></div>
-    <script type="module" src="./src/main.tsx"></script>
+    <script type="module">
+      // In local Vite dev server, dynamically load TypeScript entrypoint
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        import('./src/main.tsx').catch(() => {});
+      }
+    </script>
   </body>
 </html>

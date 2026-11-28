@@ -4,7 +4,6 @@ node_modules/
 # Production build outputs
 dist/
 dist-ssr/
-assets/
 
 # Environment variables & secrets
 .env
