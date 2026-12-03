@@ -81,8 +81,10 @@ export const MonthlyProgressTracker: React.FC = () => {
   const [liveEventCount, setLiveEventCount] = useState<number>(30);
   const [lastSyncTime, setLastSyncTime] = useState<string>('Verified snapshot');
   const [syncing, setSyncing] = useState<boolean>(false);
+  const [rateLimited, setRateLimited] = useState<boolean>(false);
 
   const fetchLiveTelemetry = async () => {
+    if (rateLimited) return;
     setSyncing(true);
     try {
       const res = await fetch('https://api.github.com/users/priyanrajj-hub/events/public?per_page=15');
@@ -91,6 +93,9 @@ export const MonthlyProgressTracker: React.FC = () => {
         setLiveEventCount(data.length);
         setLastSyncTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
       } else {
+        if (res.status === 403 || res.status === 429) {
+          setRateLimited(true);
+        }
         setLastSyncTime('Cached snapshot (GitHub API limit)');
       }
     } catch {

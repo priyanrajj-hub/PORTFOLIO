@@ -36,7 +36,7 @@ export const InteractiveBannerCard: React.FC = () => {
                   className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500"
                   width="208"
                   height="208"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                 />
               </div>

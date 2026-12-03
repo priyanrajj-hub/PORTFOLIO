@@ -227,7 +227,7 @@ export function App() {
       {/* Interactive AI Voice & Knowledge Assistant (on mobile at top, accessible from Navbar to avoid Hero CTA overlap) */}
       {assistantMounted ? (
         <Suspense fallback={null}>
-          <AiVoiceAssistant initialOpen={true} />
+          <AiVoiceAssistant initialOpen={true} showFloatingOnMobile={showBackToTop} />
         </Suspense>
       ) : (
         <div className={`${showBackToTop ? 'block' : 'hidden sm:block'} fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40`}>

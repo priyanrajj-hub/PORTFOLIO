@@ -57,8 +57,13 @@ function getAudioCacheKey(text: string, persona: string, lang: string): string {
   return `tts_${hash}`;
 }
 
-export const AiVoiceAssistant: React.FC<{ initialOpen?: boolean }> = ({ initialOpen = false }) => {
+export const AiVoiceAssistant: React.FC<{
+  initialOpen?: boolean;
+  showFloatingOnMobile?: boolean;
+}> = ({ initialOpen = false, showFloatingOnMobile = false }) => {
   const [isOpen, setIsOpen] = useState(initialOpen);
+  const isStaticHost =
+    typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [currentSpokenText, setCurrentSpokenText] = useState('');
   
@@ -244,38 +249,40 @@ export const AiVoiceAssistant: React.FC<{ initialOpen?: boolean }> = ({ initialO
       }
     }
 
-    // 2. Call serverless /api/tts endpoint
-    try {
-      const res = await fetch('/api/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: cleanText.slice(0, 600),
-          persona,
-          language: langCode
-        })
-      });
+    // 2. Call serverless /api/tts endpoint when hosted with backend routes
+    if (!isStaticHost) {
+      try {
+        const res = await fetch('/api/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: cleanText.slice(0, 600),
+            persona,
+            language: langCode
+          })
+        });
 
-      const contentType = res.headers.get('content-type') || '';
-      if (res.ok && (contentType.includes('audio') || contentType.includes('mpeg') || contentType.includes('wav'))) {
-        const blob = await res.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        memoryAudioCache.current.set(cacheKey, blobUrl);
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && (contentType.includes('audio') || contentType.includes('mpeg') || contentType.includes('wav'))) {
+          const blob = await res.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          memoryAudioCache.current.set(cacheKey, blobUrl);
 
-        if (audioRef.current && voiceEnabled) {
-          audioRef.current.src = blobUrl;
-          await audioRef.current.play();
-          return;
+          if (audioRef.current && voiceEnabled) {
+            audioRef.current.src = blobUrl;
+            await audioRef.current.play();
+            return;
+          }
+        } else {
+          const json = await res.json().catch(() => ({}));
+          if (json.notice) {
+            setNoticeMessage(json.notice);
+            setTimeout(() => setNoticeMessage(null), 4000);
+          }
         }
-      } else {
-        const json = await res.json().catch(() => ({}));
-        if (json.notice) {
-          setNoticeMessage(json.notice);
-          setTimeout(() => setNoticeMessage(null), 4000);
-        }
+      } catch {
+        // Serverless TTS unavailable, continue to browser fallback
       }
-    } catch {
-      // Serverless TTS unavailable, continue to browser fallback
     }
 
     // 3. Fallback to browser Web Speech API
@@ -358,33 +365,35 @@ export const AiVoiceAssistant: React.FC<{ initialOpen?: boolean }> = ({ initialO
     try {
       let aiReply = '';
 
-      // 1. Primary call to /api/chat serverless route
-      try {
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message: query,
-            persona: voicePersona,
-            history: messages.slice(-8).map(m => ({
-              role: m.sender === 'user' ? 'user' : 'model',
-              text: m.text
-            })),
-            language: selectedLanguage.name
-          })
-        });
+      // 1. Primary call to /api/chat serverless route when hosted with backend routes
+      if (!isStaticHost) {
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: query,
+              persona: voicePersona,
+              history: messages.slice(-8).map(m => ({
+                role: m.sender === 'user' ? 'user' : 'model',
+                text: m.text
+              })),
+              language: selectedLanguage.name
+            })
+          });
 
-        if (res.ok) {
-          const data = await res.json();
-          if (data.reply) {
-            aiReply = data.reply;
+          if (res.ok) {
+            const data = await res.json();
+            if (data.reply) {
+              aiReply = data.reply;
+            }
+          } else if (res.status === 429) {
+            const errData = await res.json();
+            aiReply = errData.error || "Rate limit reached. Please allow the system a brief 60-second cooling period.";
           }
-        } else if (res.status === 429) {
-          const errData = await res.json();
-          aiReply = errData.error || "Rate limit reached. Please allow the system a brief 60-second cooling period.";
+        } catch (netErr) {
+          console.warn("Direct /api/chat unreachable, activating grounded intelligence node:", netErr);
         }
-      } catch (netErr) {
-        console.warn("Direct /api/chat unreachable, activating grounded intelligence node:", netErr);
       }
 
       // 2. Offline / Grounded Dataset Fallback
@@ -436,7 +445,7 @@ export const AiVoiceAssistant: React.FC<{ initialOpen?: boolean }> = ({ initialO
     <>
       {/* Floating Arc Reactor Launcher Button at bottom-right */}
       {!isOpen && (
-        <div className="fixed bottom-6 right-6 z-40">
+        <div className={`${showFloatingOnMobile ? 'block' : 'hidden sm:block'} fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40`}>
           <button
             onClick={() => {
               setIsOpen(true);
