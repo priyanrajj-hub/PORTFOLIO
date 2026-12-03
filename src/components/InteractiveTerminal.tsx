@@ -45,7 +45,10 @@ export const InteractiveTerminal: React.FC = () => {
   const terminalBodyRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const hasInteractedRef = useRef(false);
+
   useEffect(() => {
+    if (!hasInteractedRef.current) return;
     if (terminalBodyRef.current) {
       terminalBodyRef.current.scrollTop = terminalBodyRef.current.scrollHeight;
     }
@@ -112,6 +115,7 @@ export const InteractiveTerminal: React.FC = () => {
     const arg = parts[1];
 
     // Record into command history
+    hasInteractedRef.current = true;
     setCommandLog(prev => [...prev, fullCmd]);
     setHistoryPointer(-1);
 
@@ -157,7 +161,7 @@ export const InteractiveTerminal: React.FC = () => {
                 <span className="text-amber-300 font-bold">[{p.tag}]</span> <span className="text-white font-semibold">{p.title}</span>
                 <p className="text-[#9a9aa8]">{p.technologies.join(' • ')}</p>
                 {p.demoUrl && <p className="text-emerald-400">Live Demo: {p.demoUrl}</p>}
-                <p className="text-[#6b6b7a]">Repo: {p.githubUrl}</p>
+                <p className="text-[#9a9aa8]">Repo: {p.githubUrl}</p>
               </div>
             ))}
           </div>
@@ -199,7 +203,7 @@ export const InteractiveTerminal: React.FC = () => {
           <div className="space-y-1.5 py-1 font-mono text-xs">
             {CERTIFICATES_DATA.map((c) => (
               <div key={c.id} className="border-l-2 border-emerald-400 pl-2">
-                <span className="text-emerald-300 font-bold">[{c.issuer}]</span> <span className="text-white">{c.title}</span> <span className="text-[#6b6b7a]">({c.year})</span>
+                <span className="text-emerald-300 font-bold">[{c.issuer}]</span> <span className="text-white">{c.title}</span> <span className="text-[#9a9aa8]">({c.year})</span>
                 {c.credentialId && <p className="text-[#9a9aa8] text-[11px]">ID: {c.credentialId}</p>}
                 {c.verifyUrl && (
                   <a href={c.verifyUrl} target="_blank" rel="noreferrer" className="text-[#ffb703] underline text-[11px] block">
@@ -367,7 +371,7 @@ export const InteractiveTerminal: React.FC = () => {
             <div className="flex items-center gap-2 text-[#9a9aa8]">
               <span className="text-amber-400 font-bold">root@stark-node</span>
               <span className="text-orange-400">~</span>
-              <span className="text-[#6b6b7a]">$</span>
+              <span className="text-[#9a9aa8]">$</span>
               <span className="text-white font-semibold">{item.command}</span>
             </div>
             <div className="pl-3">{item.output}</div>
@@ -378,7 +382,7 @@ export const InteractiveTerminal: React.FC = () => {
         <form onSubmit={handleSubmit} className="flex items-center gap-2 pt-1">
           <span className="text-amber-400 font-bold">root@stark-node</span>
           <span className="text-orange-400">~</span>
-          <span className="text-[#6b6b7a]">$</span>
+          <span className="text-[#9a9aa8]">$</span>
           <input
             ref={inputRef}
             type="text"
@@ -386,15 +390,15 @@ export const InteractiveTerminal: React.FC = () => {
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Type 'help' (press Tab to autocomplete, ↑/↓ for history)..."
-            className="flex-1 bg-transparent border-none outline-none text-amber-300 font-mono text-base md:text-sm placeholder-[#6b6b7a] focus:ring-0"
-            autoFocus
+            aria-label="Terminal command input"
+            className="flex-1 bg-transparent border-none outline-none text-amber-300 font-mono text-base md:text-sm placeholder-[#9a9aa8] focus:ring-0"
           />
         </form>
       </div>
 
       {/* Quick Interactive Command Pills */}
       <div className="px-4 py-2 bg-[#10121a]/80 border-t border-white/5 flex items-center gap-1.5 overflow-x-auto text-[11px] font-mono text-[#9a9aa8]">
-        <span className="text-[#6b6b7a]">Quick run:</span>
+        <span className="text-[#9a9aa8]">Quick run:</span>
         {AVAILABLE_COMMANDS.map((c) => (
           <button
             key={c}

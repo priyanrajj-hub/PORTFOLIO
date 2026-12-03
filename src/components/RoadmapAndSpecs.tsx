@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Milestone, 
-  Laptop, 
-  CheckCircle2,
-  Sparkles
+  Laptop
 } from 'lucide-react';
 import { ROADMAP_DATA, PERSONAL_INFO } from '../data/portfolioData';
 
@@ -133,7 +131,7 @@ export const RoadmapAndSpecs: React.FC = () => {
             <p className="font-mono text-center sm:text-left">
               🚀 <span className="text-[#ffb703]">Learning Relentlessly</span> • Building Consistently • Growing Every Day
             </p>
-            <span className="font-mono text-[#9a9aa8]/60">
+            <span className="font-mono text-[#9a9aa8]">
               Station ID: PRIYANRAJ-TUF-WS // Linux & Windows Subsystem
             </span>
           </div>

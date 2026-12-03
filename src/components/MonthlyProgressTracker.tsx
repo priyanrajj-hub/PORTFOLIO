@@ -1,14 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   GitCommit, 
   Calendar, 
-  GitBranch, 
-  Clock, 
   RefreshCw, 
-  TrendingUp, 
-  Sparkles,
-  CheckCircle2,
-  AlertCircle
+  TrendingUp
 } from 'lucide-react';
 
 interface MonthlyUpdate {
@@ -84,7 +79,7 @@ const MONTHLY_LOGS: MonthlyUpdate[] = [
 
 export const MonthlyProgressTracker: React.FC = () => {
   const [liveEventCount, setLiveEventCount] = useState<number>(30);
-  const [lastSyncTime, setLastSyncTime] = useState<string>('Just now');
+  const [lastSyncTime, setLastSyncTime] = useState<string>('Verified snapshot');
   const [syncing, setSyncing] = useState<boolean>(false);
 
   const fetchLiveTelemetry = async () => {
@@ -95,17 +90,15 @@ export const MonthlyProgressTracker: React.FC = () => {
         const data = await res.json();
         setLiveEventCount(data.length);
         setLastSyncTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+      } else {
+        setLastSyncTime('Cached snapshot (GitHub API limit)');
       }
     } catch {
-      // Fallback
+      setLastSyncTime('Cached snapshot');
     } finally {
       setTimeout(() => setSyncing(false), 500);
     }
   };
-
-  useEffect(() => {
-    fetchLiveTelemetry();
-  }, []);
 
   return (
     <section id="progress" className="py-20 relative bg-[#07080d]/80 border-t border-b border-white/5">
@@ -192,7 +185,7 @@ export const MonthlyProgressTracker: React.FC = () => {
               <div className="mt-6 pt-3 border-t border-white/5 grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {item.metrics.map((m, mIdx) => (
                   <div key={mIdx} className="p-2 rounded-lg bg-[#07080d]/80 border border-white/5">
-                    <span className="text-[10px] font-mono text-[#6b6b7a] block">{m.label}</span>
+                    <span className="text-[10px] font-mono text-[#9a9aa8] block">{m.label}</span>
                     <span className="text-xs font-bold text-amber-300 font-mono">{m.value}</span>
                   </div>
                 ))}

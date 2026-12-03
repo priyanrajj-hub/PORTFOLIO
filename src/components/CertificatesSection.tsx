@@ -91,7 +91,7 @@ export const CertificatesSection: React.FC = () => {
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 ) : (
-                  <span className="text-[11px] font-mono text-[#6b6b7a]">Archived Record</span>
+                  <span className="text-[11px] font-mono text-[#9a9aa8]">Archived Record</span>
                 )}
               </div>
             </div>

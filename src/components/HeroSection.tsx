@@ -3,24 +3,76 @@ import {
   ArrowRight, 
   FileText,
   Mail,
-  Cpu,
-  Shield,
-  Layers,
-  Terminal,
-  Sparkles
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { getResumeUrl, RESUME_FILENAME } from '../utils/resume';
 
-// Lazy-load Three.js canvas (Section 5)
+// Lazy-load Three.js canvas on user interaction so initial load stays fast
 const LazyHero3DCanvas = lazy(() => 
   import('./Hero3DCanvas').then(m => ({ default: m.Hero3DCanvas }))
 );
 
+// Instant zero-JS SVG Arc Reactor Core preview shown until user interacts
+const StaticQuantumCorePreview: React.FC<{ onActivate: () => void }> = ({ onActivate }) => (
+  <div className="w-full h-full flex flex-col items-center justify-center relative select-none">
+    <svg
+      viewBox="0 0 240 240"
+      className="w-52 h-52 arc-glow"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#ff6b35" stopOpacity="0.95" />
+          <stop offset="45%" stopColor="#ffb703" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#07080d" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="120" cy="120" r="108" fill="url(#coreGlow)" />
+      <ellipse cx="120" cy="120" rx="92" ry="42" fill="none" stroke="#ffb703" strokeWidth="1.5" strokeOpacity="0.7" transform="rotate(-24 120 120)" />
+      <ellipse cx="120" cy="120" rx="92" ry="42" fill="none" stroke="#ff6b35" strokeWidth="1.5" strokeOpacity="0.65" transform="rotate(32 120 120)" />
+      <polygon
+        points="120,42 188,81 188,159 120,198 52,159 52,81"
+        fill="none"
+        stroke="#ffb703"
+        strokeWidth="1.5"
+        strokeOpacity="0.85"
+      />
+      <polygon
+        points="120,42 188,159 52,159"
+        fill="none"
+        stroke="#ffb703"
+        strokeWidth="1"
+        strokeOpacity="0.45"
+      />
+      <polygon
+        points="120,198 188,81 52,81"
+        fill="none"
+        stroke="#ffb703"
+        strokeWidth="1"
+        strokeOpacity="0.45"
+      />
+      <polygon
+        points="120,86 154,120 120,154 86,120"
+        fill="#ff6b35"
+        fillOpacity="0.85"
+        stroke="#ffb703"
+        strokeWidth="1.5"
+      />
+    </svg>
+    <button
+      type="button"
+      onClick={onActivate}
+      className="mt-1 px-3 py-1 rounded-full bg-[#171a25]/90 hover:bg-[#202535] border border-[#ffb703]/30 text-[10px] font-mono text-[#ffb703] transition"
+    >
+      Launch Interactive 3D Core
+    </button>
+  </div>
+);
+
 // Lightweight CSS skeleton fallback while Three.js loads
 const CanvasSkeleton: React.FC = () => (
-  <div className="w-full h-[320px] rounded-2xl bg-[#10121a]/60 border border-white/[0.08] flex items-center justify-center animate-pulse">
+  <div className="w-full h-[320px] rounded-2xl bg-[#10121a]/60 border border-white/[0.08] flex items-center justify-center">
     <div className="flex flex-col items-center gap-3">
       <div className="w-16 h-16 rounded-full border-2 border-[#ffb703]/30 border-t-[#ffb703] animate-spin" />
       <span className="text-xs font-mono text-[#9a9aa8]">Initializing 3D Core...</span>
@@ -40,6 +92,7 @@ export const HeroSection: React.FC = () => {
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [enable3D, setEnable3D] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,6 +101,20 @@ export const HeroSection: React.FC = () => {
     mq.addEventListener('change', handler);
     return () => mq.removeEventListener('change', handler);
   }, []);
+
+  // Upgrade to interactive WebGL 3D Core on first user interaction
+  useEffect(() => {
+    if (reducedMotion || enable3D) return;
+    const activate = () => setEnable3D(true);
+    window.addEventListener('pointerdown', activate, { once: true, passive: true });
+    window.addEventListener('scroll', activate, { once: true, passive: true });
+    window.addEventListener('keydown', activate, { once: true, passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', activate);
+      window.removeEventListener('scroll', activate);
+      window.removeEventListener('keydown', activate);
+    };
+  }, [reducedMotion, enable3D]);
 
   // Subtle animated typed text cycling through roles (stops on prefers-reduced-motion)
   useEffect(() => {
@@ -84,9 +151,17 @@ export const HeroSection: React.FC = () => {
   return (
     <section id="hero" className="relative min-h-[90vh] pt-32 pb-20 flex items-center overflow-hidden">
       
-      {/* Background ambient gold/obsidian glow */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#ffb703]/8 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-[450px] h-[450px] bg-[#ff6b35]/6 rounded-full blur-[150px] pointer-events-none" />
+      {/* Background ambient gold/obsidian glow using zero-blur radial gradients */}
+      <div
+        className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(255, 183, 3, 0.09) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-1/3 right-1/4 w-[450px] h-[450px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(255, 107, 53, 0.07) 0%, transparent 70%)' }}
+        aria-hidden="true"
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -105,12 +180,14 @@ export const HeroSection: React.FC = () => {
               <div className="relative group shrink-0">
                 <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#ffb703]/50 shadow-xl shadow-[#ffb703]/10 bg-[#171a25]">
                   <img
-                    src="./profile.webp"
+                    src="./profile-hero.webp"
                     alt="Priyanraj J"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                     width="96"
                     height="96"
                     loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
                 </div>
                 <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#34d399] border-2 border-[#07080d]" title="Online Status" />
@@ -210,12 +287,19 @@ export const HeroSection: React.FC = () => {
 
           {/* Right Column: 3D Quantum Core (lg:col-span-5) */}
           <div className="lg:col-span-5 relative">
-            <div className="relative rounded-2xl bg-[#10121a]/60 border border-white/[0.08] backdrop-blur-xl p-4 shadow-2xl overflow-hidden min-h-[340px] flex items-center justify-center">
+            <div
+              onPointerEnter={() => !reducedMotion && setEnable3D(true)}
+              className="relative rounded-2xl bg-[#10121a]/60 border border-white/[0.08] backdrop-blur-xl p-4 shadow-2xl overflow-hidden min-h-[340px] flex items-center justify-center"
+            >
               
               <div className="w-full h-[320px]">
-                <Suspense fallback={<CanvasSkeleton />}>
-                  <LazyHero3DCanvas className="w-full h-full" />
-                </Suspense>
+                {enable3D && !reducedMotion ? (
+                  <Suspense fallback={<CanvasSkeleton />}>
+                    <LazyHero3DCanvas className="w-full h-full" />
+                  </Suspense>
+                ) : (
+                  <StaticQuantumCorePreview onActivate={() => setEnable3D(true)} />
+                )}
               </div>
 
               {/* HUD Frame Markers */}

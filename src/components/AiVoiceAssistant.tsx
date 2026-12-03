@@ -498,9 +498,9 @@ export const AiVoiceAssistant: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="font-heading font-bold text-sm text-[#f4f1ea]">
+                    <h2 className="font-heading font-bold text-sm text-[#f4f1ea]">
                       J.A.R.V.I.S.
-                    </h3>
+                    </h2>
                     <span className="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-[#34d399]/15 text-[#34d399]">
                       Online
                     </span>
@@ -540,7 +540,7 @@ export const AiVoiceAssistant: React.FC = () => {
                   className={`p-2 rounded-lg transition ${
                     voiceEnabled 
                       ? 'text-[#ffb703] hover:bg-white/[0.06]' 
-                      : 'text-[#6b6b7a] hover:bg-white/[0.06]'
+                      : 'text-[#9a9aa8] hover:bg-white/[0.06]'
                   }`}
                   title={voiceEnabled ? 'Mute Speech Output' : 'Enable Speech Output'}
                   aria-label={voiceEnabled ? 'Mute speech output' : 'Enable speech output'}
@@ -621,7 +621,7 @@ export const AiVoiceAssistant: React.FC = () => {
                 <Info className="w-3.5 h-3.5 shrink-0" />
                 {noticeMessage}
               </span>
-              <button onClick={() => setNoticeMessage(null)} className="text-[#9a9aa8] hover:text-white">✕</button>
+              <button type="button" onClick={() => setNoticeMessage(null)} className="text-[#9a9aa8] hover:text-white" aria-label="Dismiss notice">✕</button>
             </div>
           )}
 
@@ -629,7 +629,7 @@ export const AiVoiceAssistant: React.FC = () => {
           {errorMessage && (
             <div className="px-4 py-2 bg-rose-500/15 border-b border-rose-500/30 text-rose-300 text-xs font-mono flex items-center justify-between">
               <span>{errorMessage}</span>
-              <button onClick={() => setErrorMessage(null)} className="text-rose-400">✕</button>
+              <button type="button" onClick={() => setErrorMessage(null)} className="text-rose-400" aria-label="Dismiss error">✕</button>
             </div>
           )}
 
@@ -648,7 +648,7 @@ export const AiVoiceAssistant: React.FC = () => {
                   <span className="text-[10px] text-[#9a9aa8]">
                     {m.sender === 'user' ? 'You' : VOICE_PERSONAS[voicePersona].name}
                   </span>
-                  <span className="text-[9px] text-[#6b6b7a]">
+                  <span className="text-[9px] text-[#9a9aa8]">
                     {m.timestamp}
                   </span>
                 </div>
@@ -707,7 +707,7 @@ export const AiVoiceAssistant: React.FC = () => {
             <div className="flex items-center justify-between gap-2 mb-2">
               {/* Language Selector */}
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-mono text-[#6b6b7a]">Lang:</span>
+                <span className="text-[10px] font-mono text-[#9a9aa8]">Lang:</span>
                 <select
                   value={selectedLanguage.code}
                   onChange={(e) => {
@@ -724,7 +724,7 @@ export const AiVoiceAssistant: React.FC = () => {
               </div>
 
               {/* Status Note */}
-              <span className="text-[10px] font-mono text-[#6b6b7a]">
+              <span className="text-[10px] font-mono text-[#9a9aa8]">
                 {voiceEnabled ? 'Voice: Active' : 'Voice: Muted'}
               </span>
             </div>

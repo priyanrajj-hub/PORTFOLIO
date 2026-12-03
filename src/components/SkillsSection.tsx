@@ -73,8 +73,8 @@ export const SkillsSection: React.FC = () => {
                             isAdvanced
                               ? 'bg-[#ffb703]/15 text-[#ffb703]'
                               : skill.level === 'Proficient'
-                                ? 'bg-white/[0.08] text-[#9a9aa8]'
-                                : 'bg-white/[0.04] text-[#6b6b7a]'
+                                ? 'bg-white/[0.08] text-[#a1a1b0]'
+                                : 'bg-white/[0.06] text-[#a1a1b0]'
                           }`}
                         >
                           {skill.level}

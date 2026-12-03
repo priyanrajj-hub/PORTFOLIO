@@ -1,219 +1,266 @@
-import React, { useRef, useMemo, useState, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Stars } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useRef, useState, useEffect } from 'react';
+import {
+  Scene,
+  PerspectiveCamera,
+  WebGLRenderer,
+  AmbientLight,
+  PointLight,
+  DirectionalLight,
+  Group,
+  Mesh,
+  IcosahedronGeometry,
+  OctahedronGeometry,
+  TorusGeometry,
+  MeshStandardMaterial,
+  MeshBasicMaterial,
+  BufferGeometry,
+  Float32BufferAttribute,
+  PointsMaterial,
+  Points,
+} from 'three';
 import { THEME } from '../theme';
 
-// Stark Arc Reactor Quantum Core Geometry
-function QuantumCore({ reducedMotion }: { reducedMotion: boolean }) {
-  const outerMesh = useRef<THREE.Mesh>(null!);
-  const innerMesh = useRef<THREE.Mesh>(null!);
-  const ring1 = useRef<THREE.Mesh>(null!);
-  const ring2 = useRef<THREE.Mesh>(null!);
-
-  useFrame((_, delta) => {
-    if (reducedMotion) return;
-    if (outerMesh.current) {
-      outerMesh.current.rotation.x += delta * 0.18;
-      outerMesh.current.rotation.y += delta * 0.25;
-    }
-    if (innerMesh.current) {
-      innerMesh.current.rotation.x -= delta * 0.35;
-      innerMesh.current.rotation.z += delta * 0.3;
-    }
-    if (ring1.current) {
-      ring1.current.rotation.x += delta * 0.45;
-      ring1.current.rotation.y += delta * 0.22;
-    }
-    if (ring2.current) {
-      ring2.current.rotation.y -= delta * 0.28;
-      ring2.current.rotation.z += delta * 0.35;
-    }
-  });
-
-  return (
-    <Float speed={reducedMotion ? 0 : 2} rotationIntensity={reducedMotion ? 0 : 0.8} floatIntensity={reducedMotion ? 0 : 1.2}>
-      <group position={[0, 0, 0]}>
-        {/* Arc Reactor Gold Icosahedron Wireframe */}
-        <mesh ref={outerMesh}>
-          <icosahedronGeometry args={[2.2, 1]} />
-          <meshStandardMaterial
-            color={THEME.accent}
-            wireframe
-            emissive={THEME.accent}
-            emissiveIntensity={0.65}
-            roughness={0.2}
-            metalness={0.9}
-          />
-        </mesh>
-
-        {/* Inner Solid Stark Copper Core */}
-        <mesh ref={innerMesh}>
-          <octahedronGeometry args={[1.2, 0]} />
-          <meshStandardMaterial
-            color={THEME.accent2}
-            emissive={THEME.accent2}
-            emissiveIntensity={0.85}
-            roughness={0.15}
-            metalness={0.85}
-            wireframe={false}
-          />
-        </mesh>
-
-        {/* Orbiting Gyroscope Ring 1 (Gold) */}
-        <mesh ref={ring1}>
-          <torusGeometry args={[3.0, 0.035, 16, 100]} />
-          <meshBasicMaterial color={THEME.accent} />
-        </mesh>
-
-        {/* Orbiting Gyroscope Ring 2 (Copper/Plasma Accent) */}
-        <mesh ref={ring2}>
-          <torusGeometry args={[3.45, 0.02, 16, 100]} />
-          <meshBasicMaterial color={THEME.accent2} />
-        </mesh>
-      </group>
-    </Float>
-  );
+function checkWebGLSupport(): boolean {
+  try {
+    const canvas = document.createElement('canvas');
+    return !!(
+      window.WebGLRenderingContext &&
+      (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
+    );
+  } catch {
+    return false;
+  }
 }
 
-// Dynamic Floating Gold Particle Swarm
-function ParticleField({ count = 200, reducedMotion }: { count?: number; reducedMotion: boolean }) {
-  const points = useRef<THREE.Points>(null!);
+export const Hero3DCanvas: React.FC<{ className?: string }> = ({
+  className = 'min-h-[220px] max-h-[260px]',
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [hasWebGL, setHasWebGL] = useState(true);
 
-  const particlesPosition = useMemo(() => {
+  useEffect(() => {
+    const webglOk = checkWebGLSupport();
+    setHasWebGL(webglOk);
+
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mediaQuery.matches);
+    const handleMotionChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mediaQuery.addEventListener('change', handleMotionChange);
+
+    if (!webglOk || mediaQuery.matches || !containerRef.current) {
+      return () => mediaQuery.removeEventListener('change', handleMotionChange);
+    }
+
+    const container = containerRef.current;
+    const width = container.clientWidth || 400;
+    const height = container.clientHeight || 320;
+
+    const scene = new Scene();
+    const camera = new PerspectiveCamera(45, width / height, 0.1, 100);
+    camera.position.set(0, 0, 7.5);
+
+    const renderer = new WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(width, height);
+    container.appendChild(renderer.domElement);
+
+    // Lighting
+    const ambientLight = new AmbientLight(0xffffff, 0.6);
+    const pointLight1 = new PointLight(THEME.accent, 1.8);
+    pointLight1.position.set(10, 10, 10);
+    const pointLight2 = new PointLight(THEME.accent2, 1.2);
+    pointLight2.position.set(-10, -10, -10);
+    const dirLight = new DirectionalLight(0xffffff, 1);
+    dirLight.position.set(0, 5, 5);
+    scene.add(ambientLight, pointLight1, pointLight2, dirLight);
+
+    // Core Group
+    const coreGroup = new Group();
+    scene.add(coreGroup);
+
+    const outerGeo = new IcosahedronGeometry(2.2, 1);
+    const outerMat = new MeshStandardMaterial({
+      color: THEME.accent,
+      wireframe: true,
+      emissive: THEME.accent,
+      emissiveIntensity: 0.65,
+      roughness: 0.2,
+      metalness: 0.9,
+    });
+    const outerMesh = new Mesh(outerGeo, outerMat);
+
+    const innerGeo = new OctahedronGeometry(1.2, 0);
+    const innerMat = new MeshStandardMaterial({
+      color: THEME.accent2,
+      emissive: THEME.accent2,
+      emissiveIntensity: 0.85,
+      roughness: 0.15,
+      metalness: 0.85,
+    });
+    const innerMesh = new Mesh(innerGeo, innerMat);
+
+    const ring1Geo = new TorusGeometry(3.0, 0.035, 12, 72);
+    const ring1Mat = new MeshBasicMaterial({ color: THEME.accent });
+    const ring1 = new Mesh(ring1Geo, ring1Mat);
+
+    const ring2Geo = new TorusGeometry(3.45, 0.02, 12, 72);
+    const ring2Mat = new MeshBasicMaterial({ color: THEME.accent2 });
+    const ring2 = new Mesh(ring2Geo, ring2Mat);
+
+    coreGroup.add(outerMesh, innerMesh, ring1, ring2);
+
+    // Particle Field
+    const isLowPower =
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+      window.innerWidth < 768;
+    const count = isLowPower ? 60 : 180;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 18;
       positions[i * 3 + 1] = (Math.random() - 0.5) * 18;
       positions[i * 3 + 2] = (Math.random() - 0.5) * 18;
     }
-    return positions;
-  }, [count]);
+    const particleGeo = new BufferGeometry();
+    particleGeo.setAttribute('position', new Float32BufferAttribute(positions, 3));
+    const particleMat = new PointsMaterial({
+      size: 0.065,
+      color: THEME.accent,
+      sizeAttenuation: true,
+      transparent: true,
+      opacity: 0.65,
+    });
+    const particles = new Points(particleGeo, particleMat);
+    scene.add(particles);
 
-  useFrame((_, delta) => {
-    if (reducedMotion || !points.current) return;
-    points.current.rotation.y += delta * 0.04;
-    points.current.rotation.x += delta * 0.015;
-  });
+    let isVisible = !document.hidden;
+    let pointerX = 0;
+    let pointerY = 0;
+    let rafId = 0;
+    let lastTime = performance.now();
 
-  return (
-    <points ref={points}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[particlesPosition, 3]}
-        />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.065}
-        color={THEME.accent}
-        sizeAttenuation
-        transparent
-        opacity={0.65}
-      />
-    </points>
-  );
-}
+    const handlePointerMove = (e: PointerEvent) => {
+      const rect = container.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.5;
+        pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.5;
+      }
+    };
+    container.addEventListener('pointermove', handlePointerMove, { passive: true });
 
-function checkWebGLSupport(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
-  } catch {
-    return false;
-  }
-}
+    const resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const w = entry.contentRect.width;
+        const h = entry.contentRect.height;
+        if (w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+      }
+    });
+    resizeObserver.observe(container);
 
-export const Hero3DCanvas: React.FC<{ className?: string }> = ({ className = 'min-h-[220px] max-h-[260px]' }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [hasWebGL, setHasWebGL] = useState(true);
-  const [particleCount, setParticleCount] = useState(180);
-
-  useEffect(() => {
-    // 1. Check WebGL support
-    setHasWebGL(checkWebGLSupport());
-
-    // 2. Check reduced motion preference
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mediaQuery.matches);
-    const handleMotionChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mediaQuery.addEventListener('change', handleMotionChange);
-
-    // 3. Adapt particle count for low-end / mobile hardware
-    const isLowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || window.innerWidth < 768;
-    setParticleCount(isLowPower ? 50 : 180);
-
-    // 4. Pause rendering when tab is hidden or canvas scrolled out of view
     const handleVisibilityChange = () => {
-      if (document.hidden) {
-        setIsVisible(false);
-      } else if (containerRef.current) {
-        const rect = containerRef.current.getBoundingClientRect();
-        setIsVisible(rect.top < window.innerHeight && rect.bottom > 0);
+      isVisible = !document.hidden;
+      if (isVisible) {
+        lastTime = performance.now();
       }
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
-    const observer = new IntersectionObserver(
+    const intersectionObserver = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting && !document.hidden);
+        isVisible = entry.isIntersecting && !document.hidden;
+        if (isVisible) {
+          lastTime = performance.now();
+        }
       },
       { threshold: 0.05 }
     );
+    intersectionObserver.observe(container);
 
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
-    }
+    const animate = (now: number) => {
+      rafId = requestAnimationFrame(animate);
+      if (!isVisible) return;
+
+      const delta = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      outerMesh.rotation.x += delta * 0.18;
+      outerMesh.rotation.y += delta * 0.25;
+      innerMesh.rotation.x -= delta * 0.35;
+      innerMesh.rotation.z += delta * 0.3;
+      ring1.rotation.x += delta * 0.45;
+      ring1.rotation.y += delta * 0.22;
+      ring2.rotation.y -= delta * 0.28;
+      ring2.rotation.z += delta * 0.35;
+
+      particles.rotation.y += delta * 0.04;
+      particles.rotation.x += delta * 0.015;
+
+      const elapsed = now * 0.002;
+      coreGroup.position.y = Math.sin(elapsed) * 0.14;
+      coreGroup.rotation.y += (pointerX - coreGroup.rotation.y) * 0.05;
+      coreGroup.rotation.x += (pointerY - coreGroup.rotation.x) * 0.05;
+
+      renderer.render(scene, camera);
+    };
+
+    rafId = requestAnimationFrame(animate);
 
     return () => {
+      cancelAnimationFrame(rafId);
       mediaQuery.removeEventListener('change', handleMotionChange);
+      container.removeEventListener('pointermove', handlePointerMove);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      observer.disconnect();
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+
+      outerGeo.dispose();
+      outerMat.dispose();
+      innerGeo.dispose();
+      innerMat.dispose();
+      ring1Geo.dispose();
+      ring1Mat.dispose();
+      ring2Geo.dispose();
+      ring2Mat.dispose();
+      particleGeo.dispose();
+      particleMat.dispose();
+      renderer.dispose();
+
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
     };
   }, []);
 
-  // Static Fallback for reduced motion or no WebGL
   if (!hasWebGL || reducedMotion) {
     return (
-      <div ref={containerRef} className={`w-full h-full flex items-center justify-center p-4 relative ${className}`}>
+      <div
+        ref={containerRef}
+        className={`w-full h-full flex items-center justify-center p-4 relative ${className}`}
+      >
         <img
-          src="./jarvis-core.png"
+          src="./jarvis-core.webp"
           alt="J.A.R.V.I.S. Arc Reactor Hologram Core"
           className="w-48 h-48 object-contain arc-glow rounded-full opacity-90"
           width="192"
           height="192"
-          loading="eager"
+          loading="lazy"
         />
       </div>
     );
   }
 
   return (
-    <div ref={containerRef} className={`w-full h-full relative pointer-events-auto ${className}`}>
-      {isVisible ? (
-        <Canvas
-          camera={{ position: [0, 0, 7.5], fov: 45 }}
-          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-          dpr={[1, 1.5]}
-        >
-          <ambientLight intensity={0.6} />
-          <pointLight position={[10, 10, 10]} intensity={1.8} color={THEME.accent} />
-          <pointLight position={[-10, -10, -10]} intensity={1.2} color={THEME.accent2} />
-          <directionalLight position={[0, 5, 5]} intensity={1} color="#ffffff" />
-          
-          <Stars radius={45} depth={40} count={particleCount * 4} factor={3} saturation={0.4} fade speed={1} />
-          <ParticleField count={particleCount} reducedMotion={false} />
-          <QuantumCore reducedMotion={false} />
-        </Canvas>
-      ) : (
-        <div className="w-full h-full flex items-center justify-center bg-[#07080d]/60">
-          <div className="w-16 h-16 rounded-full border border-amber-400/20 flex items-center justify-center text-xs font-mono text-[#9a9aa8]">
-            STANDBY
-          </div>
-        </div>
-      )}
-    </div>
+    <div
+      ref={containerRef}
+      className={`w-full h-full relative pointer-events-auto ${className}`}
+    />
   );
 };

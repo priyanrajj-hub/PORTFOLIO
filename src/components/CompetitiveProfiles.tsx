@@ -46,7 +46,7 @@ export const CompetitiveProfiles: React.FC = () => {
                   >
                     <Code2 className="w-5 h-5 text-slate-950" />
                   </div>
-                  <ExternalLink className="w-4 h-4 text-[#6b6b7a] group-hover:text-amber-400 transition" />
+                  <ExternalLink className="w-4 h-4 text-[#9a9aa8] group-hover:text-amber-400 transition" />
                 </div>
 
                 <h3 className="text-lg font-bold text-[#f4f1ea] group-hover:text-amber-300 transition">

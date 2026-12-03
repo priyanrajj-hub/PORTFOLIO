@@ -5,8 +5,6 @@ import {
   ArrowUpRight,
   Code2,
   X,
-  Layers,
-  Sparkles,
   CheckCircle2
 } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';

@@ -1,11 +1,8 @@
 import React from 'react';
 import { 
   Building2, 
-  Sparkles, 
   GraduationCap, 
-  Laptop, 
   Layers,
-  ArrowRight
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
@@ -16,8 +13,16 @@ export const InteractiveBannerCard: React.FC = () => {
       <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-[#10121a]/95 shadow-2xl p-6 sm:p-10">
         
         {/* Ambient Glows */}
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-orange-600/8 rounded-full blur-3xl pointer-events-none"></div>
+        <div
+          className="absolute -top-24 -left-24 w-96 h-96 rounded-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%)' }}
+          aria-hidden="true"
+        ></div>
+        <div
+          className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle, rgba(234, 88, 12, 0.1) 0%, transparent 70%)' }}
+          aria-hidden="true"
+        ></div>
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
@@ -32,6 +37,7 @@ export const InteractiveBannerCard: React.FC = () => {
                   width="208"
                   height="208"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="absolute bottom-2 right-4 px-3 py-1 rounded-full bg-[#07080d]/90 border border-amber-400/50 text-[11px] font-mono text-emerald-400 font-bold shadow-lg flex items-center gap-1.5">
@@ -41,7 +47,7 @@ export const InteractiveBannerCard: React.FC = () => {
             </div>
 
             <div className="mt-4">
-              <h3 className="text-2xl sm:text-3xl font-black text-[#f4f1ea]">PRIYANRAJ J</h3>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#f4f1ea]">PRIYANRAJ J</h2>
               <p className="text-xs font-mono text-amber-400 uppercase tracking-widest mt-1">
                 Systems Engineer & AI Researcher
               </p>
@@ -67,7 +73,7 @@ export const InteractiveBannerCard: React.FC = () => {
                   <span className="text-[11px] font-mono font-bold">B.TECH CCE</span>
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">Amrita Vishwa Vidyapeetham</h4>
+                  <h3 className="text-sm font-bold text-white">Amrita Vishwa Vidyapeetham</h3>
                   <p className="text-[11px] text-[#9a9aa8] mt-1">Chennai Campus • 2025–2029</p>
                 </div>
                 <div className="mt-3 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-amber-300">
@@ -82,7 +88,7 @@ export const InteractiveBannerCard: React.FC = () => {
                   <span className="text-[11px] font-mono font-bold">BS DATA SCIENCE</span>
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">IIT Madras</h4>
+                  <h3 className="text-sm font-bold text-white">IIT Madras</h3>
                   <p className="text-[11px] text-[#9a9aa8] mt-1">Concurrent Online Degree</p>
                 </div>
                 <div className="mt-3 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-orange-300">
@@ -97,7 +103,7 @@ export const InteractiveBannerCard: React.FC = () => {
                   <span className="text-[11px] font-mono font-bold">BS DSAI</span>
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">IIT Guwahati</h4>
+                  <h3 className="text-sm font-bold text-white">IIT Guwahati</h3>
                   <p className="text-[11px] text-[#9a9aa8] mt-1">Data Science & AI Track</p>
                 </div>
                 <div className="mt-3 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-amber-200">

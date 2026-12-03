@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, MapPin, Award, CheckCircle2, Users } from 'lucide-react';
+import { GraduationCap, CheckCircle2, Users } from 'lucide-react';
 import { EDUCATION_DATA } from '../data/portfolioData';
 
 export const EducationSection: React.FC = () => {

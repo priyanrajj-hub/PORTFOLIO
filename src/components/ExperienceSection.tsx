@@ -2,9 +2,7 @@ import React from 'react';
 import { 
   Briefcase, 
   Calendar, 
-  MapPin, 
-  CheckCircle2,
-  Radio
+  MapPin
 } from 'lucide-react';
 import { EXPERIENCE_DATA } from '../data/portfolioData';
 

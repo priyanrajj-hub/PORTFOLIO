@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, FileText, Bot } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
 import { getResumeUrl, RESUME_FILENAME } from '../utils/resume';
 
 export const Navbar: React.FC = () => {
@@ -87,8 +86,8 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center justify-between">
           
           {/* Brand Logo with Arc Reactor Gold */}
-          <a href="#hero" className="flex items-center gap-2.5 group" aria-label="Priyanraj J Homepage">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ffb703] via-[#ff6b35] to-[#ffb703] flex items-center justify-center font-mono font-black text-[#07080d] text-base shadow-lg shadow-[#ffb703]/25 group-hover:scale-105 transition-transform">
+          <a href="#hero" className="flex items-center gap-2.5 group">
+            <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ffb703] via-[#ff6b35] to-[#ffb703] flex items-center justify-center font-mono font-black text-[#07080d] text-base shadow-lg shadow-[#ffb703]/25 group-hover:scale-105 transition-transform">
               P
             </div>
             <div className="flex flex-col">

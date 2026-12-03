@@ -45,6 +45,11 @@
     scroll-margin-top: 5.5rem;
   }
 
+  main > section:not(#hero) {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 700px;
+  }
+
   /* Accessible focus-visible ring */
   :focus-visible {
     outline: 2px solid var(--color-accent, #ffb703);

@@ -1,22 +1,47 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { InteractiveBannerCard } from './components/InteractiveBannerCard';
-import { ExperienceSection } from './components/ExperienceSection';
-import { EducationSection } from './components/EducationSection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { SkillsSection } from './components/SkillsSection';
-import { CertificatesSection } from './components/CertificatesSection';
-import { MonthlyProgressTracker } from './components/MonthlyProgressTracker';
-import { CompetitiveProfiles } from './components/CompetitiveProfiles';
-import { InteractiveTerminal } from './components/InteractiveTerminal';
-import { RoadmapAndSpecs } from './components/RoadmapAndSpecs';
-import { ContactSection } from './components/ContactSection';
-import { AiVoiceAssistant } from './components/AiVoiceAssistant';
 import { Terminal, Shield, ArrowUp, Mail, Code2, FileText } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './components/BrandIcons';
 import { PERSONAL_INFO } from './data/portfolioData';
 import { getResumeUrl, RESUME_FILENAME } from './utils/resume';
+
+const InteractiveBannerCard = lazy(() =>
+  import('./components/InteractiveBannerCard').then((m) => ({ default: m.InteractiveBannerCard }))
+);
+const ExperienceSection = lazy(() =>
+  import('./components/ExperienceSection').then((m) => ({ default: m.ExperienceSection }))
+);
+const EducationSection = lazy(() =>
+  import('./components/EducationSection').then((m) => ({ default: m.EducationSection }))
+);
+const ProjectsSection = lazy(() =>
+  import('./components/ProjectsSection').then((m) => ({ default: m.ProjectsSection }))
+);
+const SkillsSection = lazy(() =>
+  import('./components/SkillsSection').then((m) => ({ default: m.SkillsSection }))
+);
+const CertificatesSection = lazy(() =>
+  import('./components/CertificatesSection').then((m) => ({ default: m.CertificatesSection }))
+);
+const MonthlyProgressTracker = lazy(() =>
+  import('./components/MonthlyProgressTracker').then((m) => ({ default: m.MonthlyProgressTracker }))
+);
+const CompetitiveProfiles = lazy(() =>
+  import('./components/CompetitiveProfiles').then((m) => ({ default: m.CompetitiveProfiles }))
+);
+const InteractiveTerminal = lazy(() =>
+  import('./components/InteractiveTerminal').then((m) => ({ default: m.InteractiveTerminal }))
+);
+const RoadmapAndSpecs = lazy(() =>
+  import('./components/RoadmapAndSpecs').then((m) => ({ default: m.RoadmapAndSpecs }))
+);
+const ContactSection = lazy(() =>
+  import('./components/ContactSection').then((m) => ({ default: m.ContactSection }))
+);
+const AiVoiceAssistant = lazy(() =>
+  import('./components/AiVoiceAssistant').then((m) => ({ default: m.AiVoiceAssistant }))
+);
 
 export function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -56,55 +81,57 @@ export function App() {
         {/* Section 1: Hero, 3D Core & J.A.R.V.I.S. Mainframe */}
         <HeroSection />
 
-        {/* Section 2: Interactive High-Res Brand Card */}
-        <InteractiveBannerCard />
+        <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+          {/* Section 2: Interactive High-Res Brand Card */}
+          <InteractiveBannerCard />
 
-        {/* Section 3: Professional Experience (IEEE Webmaster, CodeAlpha) */}
-        <ExperienceSection />
+          {/* Section 3: Professional Experience (IEEE Webmaster, CodeAlpha) */}
+          <ExperienceSection />
 
-        {/* Section 4: Academic Foundation (3-Column Timeline Cards) */}
-        <EducationSection />
+          {/* Section 4: Academic Foundation (3-Column Timeline Cards) */}
+          <EducationSection />
 
-        {/* Section 5: Categorized Projects Showcase (With Filter Tabs & Modal) */}
-        <ProjectsSection />
+          {/* Section 5: Categorized Projects Showcase (With Filter Tabs & Modal) */}
+          <ProjectsSection />
 
-        {/* Section 6: Categorized Technical Skills Matrix */}
-        <SkillsSection />
+          {/* Section 6: Categorized Technical Skills Matrix */}
+          <SkillsSection />
 
-        {/* Section 7: Authenticated Licenses & Hackathons Strip */}
-        <CertificatesSection />
+          {/* Section 7: Authenticated Licenses & Hackathons Strip */}
+          <CertificatesSection />
 
-        {/* Section 8: Autonomous Monthly Progress Tracker (GitHub Live Telemetry) */}
-        <MonthlyProgressTracker />
+          {/* Section 8: Autonomous Monthly Progress Tracker (GitHub Live Telemetry) */}
+          <MonthlyProgressTracker />
 
-        {/* Section 9: Competitive Programming Hub (LeetCode, Codeforces, AtCoder, HackerRank) */}
-        <CompetitiveProfiles />
+          {/* Section 9: Competitive Programming Hub (LeetCode, Codeforces, AtCoder, HackerRank) */}
+          <CompetitiveProfiles />
 
-        {/* Section 10: Cyber UNIX Mainframe Terminal */}
-        <section id="terminal" className="py-20 relative">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-xl mx-auto mb-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffb703]/10 border border-[#ffb703]/25 text-[#ffb703] text-xs font-mono mb-2 shadow-sm">
-                <Terminal className="w-3.5 h-3.5 text-[#ffb703]" />
-                <span>INTERACTIVE CLI INTERFACE</span>
+          {/* Section 10: Cyber UNIX Mainframe Terminal */}
+          <section id="terminal" className="py-20 relative">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-xl mx-auto mb-10">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffb703]/10 border border-[#ffb703]/25 text-[#ffb703] text-xs font-mono mb-2 shadow-sm">
+                  <Terminal className="w-3.5 h-3.5 text-[#ffb703]" />
+                  <span>INTERACTIVE CLI INTERFACE</span>
+                </div>
+                <h2 className="text-3xl font-extrabold text-[#f4f1ea] tracking-tight">
+                  Mainframe <span className="bg-gradient-to-r from-[#ffb703] via-[#ff6b35] to-[#ffb703] bg-clip-text text-transparent">Shell Emulator</span>
+                </h2>
+                <p className="mt-2 text-xs md:text-sm text-[#9a9aa8]">
+                  Execute live system calls with command history, tab completion, theme switcher, and diagnostics.
+                </p>
               </div>
-              <h2 className="text-3xl font-extrabold text-[#f4f1ea] tracking-tight">
-                Mainframe <span className="bg-gradient-to-r from-[#ffb703] via-[#ff6b35] to-[#ffb703] bg-clip-text text-transparent">Shell Emulator</span>
-              </h2>
-              <p className="mt-2 text-xs md:text-sm text-[#9a9aa8]">
-                Execute live system calls with command history, tab completion, theme switcher, and diagnostics.
-              </p>
+
+              <InteractiveTerminal />
             </div>
+          </section>
 
-            <InteractiveTerminal />
-          </div>
-        </section>
+          {/* Section 11: Execution Roadmap & Mainframe Specs */}
+          <RoadmapAndSpecs />
 
-        {/* Section 11: Execution Roadmap & Mainframe Specs */}
-        <RoadmapAndSpecs />
-
-        {/* Section 12: Contact & Direct Uplink */}
-        <ContactSection />
+          {/* Section 12: Contact & Direct Uplink */}
+          <ContactSection />
+        </Suspense>
 
       </main>
 
@@ -121,7 +148,9 @@ export function App() {
       )}
 
       {/* Interactive AI Voice & Knowledge Assistant */}
-      <AiVoiceAssistant />
+      <Suspense fallback={null}>
+        <AiVoiceAssistant />
+      </Suspense>
 
       {/* Upgraded Semantic Footer */}
       <footer className="py-12 bg-[#07080d] border-t border-white/[0.08] text-xs font-mono text-[#9a9aa8] relative z-10">
@@ -137,7 +166,7 @@ export function App() {
                 <span className="font-heading font-bold text-[#f4f1ea] text-sm">
                   Priyanraj J
                 </span>
-                <span className="text-[#6b6b7a]">•</span>
+                <span className="text-[#9a9aa8]">•</span>
                 <span className="text-[#ffb703]">Stark Protocol</span>
               </div>
               <p className="text-xs text-[#9a9aa8] max-w-md">
@@ -207,7 +236,7 @@ export function App() {
           </div>
 
           {/* Copyright Sub-bar */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#6b6b7a]">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#9a9aa8]">
             <div className="flex items-center gap-2">
               <Shield className="w-3.5 h-3.5 text-[#ffb703]" />
               <span>&copy; 2026 Priyanraj J. All Rights Reserved.</span>
