@@ -51,6 +51,7 @@
   main > section:not(#hero) {
     content-visibility: auto;
     contain-intrinsic-size: 1px 700px;
+    contain: layout style;
   }
 
   /* Accessible focus-visible ring */

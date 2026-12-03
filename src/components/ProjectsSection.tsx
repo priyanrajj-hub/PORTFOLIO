@@ -204,6 +204,7 @@ export const ProjectsSection: React.FC = () => {
                   type="button"
                   onClick={(e) => openModal(project, e.currentTarget)}
                   className="text-[11px] font-mono text-[#9a9aa8] hover:text-[#ffb703] transition underline underline-offset-4"
+                  aria-label={`Details for ${project.title}`}
                 >
                   Details
                 </button>
