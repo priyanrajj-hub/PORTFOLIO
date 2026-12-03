@@ -89,22 +89,17 @@ const ROLES = [
 
 export const HeroSection: React.FC = () => {
   const [roleIndex, setRoleIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(ROLES[0].length);
+  const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [enable3D, setEnable3D] = useState(false);
-  const [typingReady, setTypingReady] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mq.matches);
     const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener('change', handler);
-    const startTimer = setTimeout(() => setTypingReady(true), 2500);
-    return () => {
-      mq.removeEventListener('change', handler);
-      clearTimeout(startTimer);
-    };
+    return () => mq.removeEventListener('change', handler);
   }, []);
 
   // Upgrade to interactive WebGL 3D Core on first user interaction
@@ -121,9 +116,9 @@ export const HeroSection: React.FC = () => {
     };
   }, [reducedMotion, enable3D]);
 
-  // Subtle animated typed text cycling through roles (starts after initial paint)
+  // Subtle animated typed text cycling through roles (stops on prefers-reduced-motion)
   useEffect(() => {
-    if (reducedMotion || !typingReady) return;
+    if (reducedMotion) return;
 
     const currentRole = ROLES[roleIndex];
     let typingSpeed = isDeleting ? 40 : 80;
@@ -147,7 +142,7 @@ export const HeroSection: React.FC = () => {
     }, typingSpeed);
 
     return () => clearTimeout(timer);
-  }, [charIndex, isDeleting, roleIndex, reducedMotion, typingReady]);
+  }, [charIndex, isDeleting, roleIndex, reducedMotion]);
 
   const displayedRole = reducedMotion 
     ? 'Systems Software Engineer & AI Researcher' 

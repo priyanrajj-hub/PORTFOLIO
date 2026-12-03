@@ -104,31 +104,15 @@ export function App() {
         <HeroSection />
 
         <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
-          {/* Section 2: Interactive High-Res Brand Card */}
           <InteractiveBannerCard />
-
-          {/* Section 3: Professional Experience (IEEE Webmaster, CodeAlpha) */}
           <ExperienceSection />
-
-          {/* Section 4: Academic Foundation (3-Column Timeline Cards) */}
           <EducationSection />
-
-          {/* Section 5: Categorized Projects Showcase (With Filter Tabs & Modal) */}
           <ProjectsSection />
-
-          {/* Section 6: Categorized Technical Skills Matrix */}
           <SkillsSection />
-
-          {/* Section 7: Authenticated Licenses & Hackathons Strip */}
           <CertificatesSection />
-
-          {/* Section 8: Autonomous Monthly Progress Tracker (GitHub Live Telemetry) */}
           <MonthlyProgressTracker />
-
-          {/* Section 9: Competitive Programming Hub (LeetCode, Codeforces, AtCoder, HackerRank) */}
           <CompetitiveProfiles />
 
-          {/* Section 10: Cyber UNIX Mainframe Terminal */}
           <section id="terminal" className="py-20 relative">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center max-w-xl mx-auto mb-10">
@@ -148,10 +132,7 @@ export function App() {
             </div>
           </section>
 
-          {/* Section 11: Execution Roadmap & Mainframe Specs */}
           <RoadmapAndSpecs />
-
-          {/* Section 12: Contact & Direct Uplink */}
           <ContactSection />
         </Suspense>
 
