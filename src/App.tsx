@@ -81,55 +81,75 @@ export function App() {
         {/* Section 1: Hero, 3D Core & J.A.R.V.I.S. Mainframe */}
         <HeroSection />
 
-        <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
-          {/* Section 2: Interactive High-Res Brand Card */}
+        {/* Section 2: Interactive High-Res Brand Card */}
+        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
           <InteractiveBannerCard />
+        </Suspense>
 
-          {/* Section 3: Professional Experience (IEEE Webmaster, CodeAlpha) */}
+        {/* Section 3: Professional Experience (IEEE Webmaster, CodeAlpha) */}
+        <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
           <ExperienceSection />
+        </Suspense>
 
-          {/* Section 4: Academic Foundation (3-Column Timeline Cards) */}
+        {/* Section 4: Academic Foundation (3-Column Timeline Cards) */}
+        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
           <EducationSection />
+        </Suspense>
 
-          {/* Section 5: Categorized Projects Showcase (With Filter Tabs & Modal) */}
+        {/* Section 5: Categorized Projects Showcase (With Filter Tabs & Modal) */}
+        <Suspense fallback={<div className="min-h-[600px]" aria-hidden="true" />}>
           <ProjectsSection />
+        </Suspense>
 
-          {/* Section 6: Categorized Technical Skills Matrix */}
+        {/* Section 6: Categorized Technical Skills Matrix */}
+        <Suspense fallback={<div className="min-h-[500px]" aria-hidden="true" />}>
           <SkillsSection />
+        </Suspense>
 
-          {/* Section 7: Authenticated Licenses & Hackathons Strip */}
+        {/* Section 7: Authenticated Licenses & Hackathons Strip */}
+        <Suspense fallback={<div className="min-h-[500px]" aria-hidden="true" />}>
           <CertificatesSection />
+        </Suspense>
 
-          {/* Section 8: Autonomous Monthly Progress Tracker (GitHub Live Telemetry) */}
+        {/* Section 8: Autonomous Monthly Progress Tracker (GitHub Live Telemetry) */}
+        <Suspense fallback={<div className="min-h-[500px]" aria-hidden="true" />}>
           <MonthlyProgressTracker />
+        </Suspense>
 
-          {/* Section 9: Competitive Programming Hub (LeetCode, Codeforces, AtCoder, HackerRank) */}
+        {/* Section 9: Competitive Programming Hub (LeetCode, Codeforces, AtCoder, HackerRank) */}
+        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
           <CompetitiveProfiles />
+        </Suspense>
 
-          {/* Section 10: Cyber UNIX Mainframe Terminal */}
-          <section id="terminal" className="py-20 relative">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-xl mx-auto mb-10">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffb703]/10 border border-[#ffb703]/25 text-[#ffb703] text-xs font-mono mb-2 shadow-sm">
-                  <Terminal className="w-3.5 h-3.5 text-[#ffb703]" />
-                  <span>INTERACTIVE CLI INTERFACE</span>
-                </div>
-                <h2 className="text-3xl font-extrabold text-[#f4f1ea] tracking-tight">
-                  Mainframe <span className="bg-gradient-to-r from-[#ffb703] via-[#ff6b35] to-[#ffb703] bg-clip-text text-transparent">Shell Emulator</span>
-                </h2>
-                <p className="mt-2 text-xs md:text-sm text-[#9a9aa8]">
-                  Execute live system calls with command history, tab completion, theme switcher, and diagnostics.
-                </p>
+        {/* Section 10: Cyber UNIX Mainframe Terminal */}
+        <section id="terminal" className="py-20 relative">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-xl mx-auto mb-10">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffb703]/10 border border-[#ffb703]/25 text-[#ffb703] text-xs font-mono mb-2 shadow-sm">
+                <Terminal className="w-3.5 h-3.5 text-[#ffb703]" />
+                <span>INTERACTIVE CLI INTERFACE</span>
               </div>
-
-              <InteractiveTerminal />
+              <h2 className="text-3xl font-extrabold text-[#f4f1ea] tracking-tight">
+                Mainframe <span className="bg-gradient-to-r from-[#ffb703] via-[#ff6b35] to-[#ffb703] bg-clip-text text-transparent">Shell Emulator</span>
+              </h2>
+              <p className="mt-2 text-xs md:text-sm text-[#9a9aa8]">
+                Execute live system calls with command history, tab completion, theme switcher, and diagnostics.
+              </p>
             </div>
-          </section>
 
-          {/* Section 11: Execution Roadmap & Mainframe Specs */}
+            <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
+              <InteractiveTerminal />
+            </Suspense>
+          </div>
+        </section>
+
+        {/* Section 11: Execution Roadmap & Mainframe Specs */}
+        <Suspense fallback={<div className="min-h-[500px]" aria-hidden="true" />}>
           <RoadmapAndSpecs />
+        </Suspense>
 
-          {/* Section 12: Contact & Direct Uplink */}
+        {/* Section 12: Contact & Direct Uplink */}
+        <Suspense fallback={<div className="min-h-[500px]" aria-hidden="true" />}>
           <ContactSection />
         </Suspense>
 
