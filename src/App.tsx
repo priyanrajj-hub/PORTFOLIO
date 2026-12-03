@@ -224,17 +224,17 @@ export function App() {
         </button>
       )}
 
-      {/* Interactive AI Voice & Knowledge Assistant (deferred until user opens) */}
+      {/* Interactive AI Voice & Knowledge Assistant (on mobile at top, accessible from Navbar to avoid Hero CTA overlap) */}
       {assistantMounted ? (
         <Suspense fallback={null}>
           <AiVoiceAssistant initialOpen={true} />
         </Suspense>
       ) : (
-        <div className="fixed bottom-6 right-6 z-40">
+        <div className={`${showBackToTop ? 'block' : 'hidden sm:block'} fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40`}>
           <button
             type="button"
             onClick={() => setAssistantMounted(true)}
-            className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#10121a]/95 hover:bg-[#171a25] border border-[#ffb703]/40 text-[#ffb703] shadow-2xl shadow-[#ffb703]/20 backdrop-blur-xl transition-all duration-300 transform hover:scale-105 focus:outline-none"
+            className="group relative flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full bg-[#10121a]/95 hover:bg-[#171a25] border border-[#ffb703]/40 text-[#ffb703] shadow-2xl shadow-[#ffb703]/20 backdrop-blur-xl transition-all duration-300 transform hover:scale-105 focus:outline-none"
             aria-label="Open J.A.R.V.I.S. AI Assistant (Shortcut: /)"
             title="Open J.A.R.V.I.S. (Press /)"
           >
@@ -247,7 +247,7 @@ export function App() {
             <span className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-white/[0.08] text-[10px] font-mono text-[#9a9aa8]">
               /
             </span>
-            <span className="w-2 h-2 rounded-full bg-[#34d399] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#34d399]" />
           </button>
         </div>
       )}

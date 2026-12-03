@@ -121,10 +121,10 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Desktop Right CTA: Resume & J.A.R.V.I.S. trigger */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <button
               onClick={() => window.dispatchEvent(new CustomEvent('open-ai-chat'))}
-              className="px-3 py-1.5 rounded-full bg-[#171a25] hover:bg-[#202535] text-[#ffb703] border border-[#ffb703]/30 text-xs font-mono flex items-center gap-1.5 transition shadow-sm"
+              className="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#171a25] hover:bg-[#202535] text-[#ffb703] border border-[#ffb703]/30 text-xs font-mono flex items-center gap-1.5 transition shadow-sm"
               aria-label="Open J.A.R.V.I.S. AI Chat"
             >
               <Bot className="w-3.5 h-3.5" />
@@ -136,22 +136,22 @@ export const Navbar: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               download={RESUME_FILENAME}
-              className="px-4 py-1.5 rounded-full bg-[#ffb703] hover:bg-[#ffc42e] text-[#07080d] font-bold text-xs font-mono flex items-center gap-1.5 transition shadow-md shadow-[#ffb703]/20"
+              className="hidden sm:flex px-4 py-1.5 rounded-full bg-[#ffb703] hover:bg-[#ffc42e] text-[#07080d] font-bold text-xs font-mono items-center gap-1.5 transition shadow-md shadow-[#ffb703]/20"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
             </a>
-          </div>
 
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2.5 rounded-xl bg-[#10121a] text-[#f4f1ea] border border-white/10 hover:border-[#ffb703]/40 transition min-w-[44px] min-h-[44px] flex items-center justify-center"
-            aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-[#ffb703]" /> : <Menu className="w-5 h-5 text-[#f4f1ea]" />}
-          </button>
+            {/* Mobile Hamburger Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2.5 rounded-xl bg-[#10121a] text-[#f4f1ea] border border-white/10 hover:border-[#ffb703]/40 transition min-w-[44px] min-h-[44px] flex items-center justify-center"
+              aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[#ffb703]" /> : <Menu className="w-5 h-5 text-[#f4f1ea]" />}
+            </button>
+          </div>
 
         </div>
       </div>
