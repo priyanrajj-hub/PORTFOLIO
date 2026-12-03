@@ -170,7 +170,7 @@ export const HeroSection: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Eyebrow: Triple degree institutions */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10121a] border border-white/[0.08] text-[#9a9aa8] text-[11px] sm:text-xs font-mono shadow-sm min-h-[46px] sm:min-h-[32px]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10121a] border border-white/[0.08] text-[#9a9aa8] text-[11px] sm:text-xs font-mono shadow-sm min-h-[60px] sm:min-h-[32px]">
               <span className="w-2 h-2 rounded-full bg-[#34d399] shrink-0" />
               <span>B.Tech CCE @ Amrita | BS Data Science @ IIT Madras | BS DS&amp;AI @ IIT Guwahati</span>
             </div>

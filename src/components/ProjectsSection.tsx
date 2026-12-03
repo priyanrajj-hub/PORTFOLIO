@@ -93,6 +93,7 @@ export const ProjectsSection: React.FC = () => {
                 key={cat.value}
                 role="tab"
                 aria-selected={filter === cat.value}
+                aria-label={`${cat.label} (${cat.count} projects)`}
                 onClick={() => setFilter(cat.value)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all duration-200 ${
                   filter === cat.value

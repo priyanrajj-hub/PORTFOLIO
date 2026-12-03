@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { Terminal, Shield, ArrowUp, Mail, Code2, FileText, Bot } from 'lucide-react';
@@ -43,9 +43,30 @@ const AiVoiceAssistant = lazy(() =>
   import('./components/AiVoiceAssistant').then((m) => ({ default: m.AiVoiceAssistant }))
 );
 
+const LOWER_SECTION_IDS = new Set([
+  'education',
+  'experience',
+  'projects',
+  'skills',
+  'certificates',
+  'progress',
+  'competitive',
+  'terminal',
+  'roadmap',
+  'specs',
+  'contact',
+]);
+
 export function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [assistantMounted, setAssistantMounted] = useState(false);
+  const [lowerSectionsMounted, setLowerSectionsMounted] = useState(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      return LOWER_SECTION_IDS.has(window.location.hash.slice(1));
+    }
+    return false;
+  });
+  const pendingHashRef = useRef<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,6 +76,57 @@ export function App() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Defer heavy lower sections until scrolled near or navigated to via anchor link
+  useEffect(() => {
+    if (lowerSectionsMounted) {
+      if (pendingHashRef.current) {
+        const targetId = pendingHashRef.current;
+        pendingHashRef.current = null;
+        requestAnimationFrame(() => {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      return;
+    }
+
+    const handleHashOrClick = (e: Event) => {
+      if (e.type === 'click') {
+        const anchor = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+        const hashId = anchor?.getAttribute('href')?.slice(1);
+        if (hashId && LOWER_SECTION_IDS.has(hashId)) {
+          pendingHashRef.current = hashId;
+          setLowerSectionsMounted(true);
+        }
+        return;
+      }
+      const hashId = window.location.hash.slice(1);
+      if (LOWER_SECTION_IDS.has(hashId)) {
+        pendingHashRef.current = hashId;
+        setLowerSectionsMounted(true);
+      }
+    };
+
+    document.addEventListener('click', handleHashOrClick, { capture: true });
+    window.addEventListener('hashchange', handleHashOrClick);
+
+    const activateOnInteraction = () => setLowerSectionsMounted(true);
+    window.addEventListener('scroll', activateOnInteraction, { once: true, passive: true });
+    window.addEventListener('wheel', activateOnInteraction, { once: true, passive: true });
+    window.addEventListener('touchstart', activateOnInteraction, { once: true, passive: true });
+    window.addEventListener('pointerdown', activateOnInteraction, { once: true, passive: true });
+    window.addEventListener('keydown', activateOnInteraction, { once: true, passive: true });
+
+    return () => {
+      document.removeEventListener('click', handleHashOrClick, { capture: true });
+      window.removeEventListener('hashchange', handleHashOrClick);
+      window.removeEventListener('scroll', activateOnInteraction);
+      window.removeEventListener('wheel', activateOnInteraction);
+      window.removeEventListener('touchstart', activateOnInteraction);
+      window.removeEventListener('pointerdown', activateOnInteraction);
+      window.removeEventListener('keydown', activateOnInteraction);
+    };
+  }, [lowerSectionsMounted]);
 
   useEffect(() => {
     if (assistantMounted) return;
@@ -103,38 +175,40 @@ export function App() {
         {/* Section 1: Hero, 3D Core & J.A.R.V.I.S. Mainframe */}
         <HeroSection />
 
-        <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
-          <InteractiveBannerCard />
-          <ExperienceSection />
-          <EducationSection />
-          <ProjectsSection />
-          <SkillsSection />
-          <CertificatesSection />
-          <MonthlyProgressTracker />
-          <CompetitiveProfiles />
+        {lowerSectionsMounted && (
+          <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+            <InteractiveBannerCard />
+            <ExperienceSection />
+            <EducationSection />
+            <ProjectsSection />
+            <SkillsSection />
+            <CertificatesSection />
+            <MonthlyProgressTracker />
+            <CompetitiveProfiles />
 
-          <section id="terminal" className="py-20 relative">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-xl mx-auto mb-10">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffb703]/10 border border-[#ffb703]/25 text-[#ffb703] text-xs font-mono mb-2 shadow-sm">
-                  <Terminal className="w-3.5 h-3.5 text-[#ffb703]" />
-                  <span>INTERACTIVE CLI INTERFACE</span>
+            <section id="terminal" className="py-20 relative">
+              <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center max-w-xl mx-auto mb-10">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffb703]/10 border border-[#ffb703]/25 text-[#ffb703] text-xs font-mono mb-2 shadow-sm">
+                    <Terminal className="w-3.5 h-3.5 text-[#ffb703]" />
+                    <span>INTERACTIVE CLI INTERFACE</span>
+                  </div>
+                  <h2 className="text-3xl font-extrabold text-[#f4f1ea] tracking-tight">
+                    Mainframe <span className="bg-gradient-to-r from-[#ffb703] via-[#ff6b35] to-[#ffb703] bg-clip-text text-transparent">Shell Emulator</span>
+                  </h2>
+                  <p className="mt-2 text-xs md:text-sm text-[#9a9aa8]">
+                    Execute live system calls with command history, tab completion, theme switcher, and diagnostics.
+                  </p>
                 </div>
-                <h2 className="text-3xl font-extrabold text-[#f4f1ea] tracking-tight">
-                  Mainframe <span className="bg-gradient-to-r from-[#ffb703] via-[#ff6b35] to-[#ffb703] bg-clip-text text-transparent">Shell Emulator</span>
-                </h2>
-                <p className="mt-2 text-xs md:text-sm text-[#9a9aa8]">
-                  Execute live system calls with command history, tab completion, theme switcher, and diagnostics.
-                </p>
+
+                <InteractiveTerminal />
               </div>
+            </section>
 
-              <InteractiveTerminal />
-            </div>
-          </section>
-
-          <RoadmapAndSpecs />
-          <ContactSection />
-        </Suspense>
+            <RoadmapAndSpecs />
+            <ContactSection />
+          </Suspense>
+        )}
 
       </main>
 
