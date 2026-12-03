@@ -57,8 +57,8 @@ function getAudioCacheKey(text: string, persona: string, lang: string): string {
   return `tts_${hash}`;
 }
 
-export const AiVoiceAssistant: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
+export const AiVoiceAssistant: React.FC<{ initialOpen?: boolean }> = ({ initialOpen = false }) => {
+  const [isOpen, setIsOpen] = useState(initialOpen);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [currentSpokenText, setCurrentSpokenText] = useState('');
   

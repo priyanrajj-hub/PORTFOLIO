@@ -18,7 +18,7 @@ const StaticQuantumCorePreview: React.FC<{ onActivate: () => void }> = ({ onActi
   <div className="w-full h-full flex flex-col items-center justify-center relative select-none">
     <svg
       viewBox="0 0 240 240"
-      className="w-52 h-52 arc-glow"
+      className="w-52 h-52"
       aria-hidden="true"
     >
       <defs>
@@ -89,17 +89,22 @@ const ROLES = [
 
 export const HeroSection: React.FC = () => {
   const [roleIndex, setRoleIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(ROLES[0].length);
   const [isDeleting, setIsDeleting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [enable3D, setEnable3D] = useState(false);
+  const [typingReady, setTypingReady] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mq.matches);
     const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
+    const startTimer = setTimeout(() => setTypingReady(true), 2500);
+    return () => {
+      mq.removeEventListener('change', handler);
+      clearTimeout(startTimer);
+    };
   }, []);
 
   // Upgrade to interactive WebGL 3D Core on first user interaction
@@ -116,9 +121,9 @@ export const HeroSection: React.FC = () => {
     };
   }, [reducedMotion, enable3D]);
 
-  // Subtle animated typed text cycling through roles (stops on prefers-reduced-motion)
+  // Subtle animated typed text cycling through roles (starts after initial paint)
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || !typingReady) return;
 
     const currentRole = ROLES[roleIndex];
     let typingSpeed = isDeleting ? 40 : 80;
@@ -142,7 +147,7 @@ export const HeroSection: React.FC = () => {
     }, typingSpeed);
 
     return () => clearTimeout(timer);
-  }, [charIndex, isDeleting, roleIndex, reducedMotion]);
+  }, [charIndex, isDeleting, roleIndex, reducedMotion, typingReady]);
 
   const displayedRole = reducedMotion 
     ? 'Systems Software Engineer & AI Researcher' 
@@ -170,9 +175,9 @@ export const HeroSection: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Eyebrow: Triple degree institutions */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10121a] border border-white/[0.08] text-[#9a9aa8] text-xs font-mono shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#34d399] animate-pulse" />
-              <span>B.Tech CCE @ Amrita | BS Data Science @ IIT Madras | BS DS&AI @ IIT Guwahati</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10121a] border border-white/[0.08] text-[#9a9aa8] text-[11px] sm:text-xs font-mono shadow-sm min-h-[46px] sm:min-h-[32px]">
+              <span className="w-2 h-2 rounded-full bg-[#34d399] shrink-0" />
+              <span>B.Tech CCE @ Amrita | BS Data Science @ IIT Madras | BS DS&amp;AI @ IIT Guwahati</span>
             </div>
 
             {/* Profile Avatar & Primary H1 Heading */}
@@ -289,7 +294,7 @@ export const HeroSection: React.FC = () => {
           <div className="lg:col-span-5 relative">
             <div
               onPointerEnter={() => !reducedMotion && setEnable3D(true)}
-              className="relative rounded-2xl bg-[#10121a]/60 border border-white/[0.08] backdrop-blur-xl p-4 shadow-2xl overflow-hidden min-h-[340px] flex items-center justify-center"
+              className="relative rounded-2xl bg-[#10121a]/90 border border-white/[0.08] p-4 shadow-2xl overflow-hidden min-h-[340px] flex items-center justify-center"
             >
               
               <div className="w-full h-[320px]">

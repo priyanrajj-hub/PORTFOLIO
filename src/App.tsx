@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { Terminal, Shield, ArrowUp, Mail, Code2, FileText } from 'lucide-react';
+import { Terminal, Shield, ArrowUp, Mail, Code2, FileText, Bot } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './components/BrandIcons';
 import { PERSONAL_INFO } from './data/portfolioData';
 import { getResumeUrl, RESUME_FILENAME } from './utils/resume';
@@ -45,6 +45,7 @@ const AiVoiceAssistant = lazy(() =>
 
 export function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [assistantMounted, setAssistantMounted] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,6 +55,27 @@ export function App() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (assistantMounted) return;
+    const handleOpen = () => setAssistantMounted(true);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === '/' &&
+        document.activeElement?.tagName !== 'INPUT' &&
+        document.activeElement?.tagName !== 'TEXTAREA'
+      ) {
+        e.preventDefault();
+        setAssistantMounted(true);
+      }
+    };
+    window.addEventListener('open-ai-chat', handleOpen);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('open-ai-chat', handleOpen);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [assistantMounted]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -81,75 +103,55 @@ export function App() {
         {/* Section 1: Hero, 3D Core & J.A.R.V.I.S. Mainframe */}
         <HeroSection />
 
-        {/* Section 2: Interactive High-Res Brand Card */}
-        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
+        <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+          {/* Section 2: Interactive High-Res Brand Card */}
           <InteractiveBannerCard />
-        </Suspense>
 
-        {/* Section 3: Professional Experience (IEEE Webmaster, CodeAlpha) */}
-        <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
+          {/* Section 3: Professional Experience (IEEE Webmaster, CodeAlpha) */}
           <ExperienceSection />
-        </Suspense>
 
-        {/* Section 4: Academic Foundation (3-Column Timeline Cards) */}
-        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
+          {/* Section 4: Academic Foundation (3-Column Timeline Cards) */}
           <EducationSection />
-        </Suspense>
 
-        {/* Section 5: Categorized Projects Showcase (With Filter Tabs & Modal) */}
-        <Suspense fallback={<div className="min-h-[600px]" aria-hidden="true" />}>
+          {/* Section 5: Categorized Projects Showcase (With Filter Tabs & Modal) */}
           <ProjectsSection />
-        </Suspense>
 
-        {/* Section 6: Categorized Technical Skills Matrix */}
-        <Suspense fallback={<div className="min-h-[500px]" aria-hidden="true" />}>
+          {/* Section 6: Categorized Technical Skills Matrix */}
           <SkillsSection />
-        </Suspense>
 
-        {/* Section 7: Authenticated Licenses & Hackathons Strip */}
-        <Suspense fallback={<div className="min-h-[500px]" aria-hidden="true" />}>
+          {/* Section 7: Authenticated Licenses & Hackathons Strip */}
           <CertificatesSection />
-        </Suspense>
 
-        {/* Section 8: Autonomous Monthly Progress Tracker (GitHub Live Telemetry) */}
-        <Suspense fallback={<div className="min-h-[500px]" aria-hidden="true" />}>
+          {/* Section 8: Autonomous Monthly Progress Tracker (GitHub Live Telemetry) */}
           <MonthlyProgressTracker />
-        </Suspense>
 
-        {/* Section 9: Competitive Programming Hub (LeetCode, Codeforces, AtCoder, HackerRank) */}
-        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
+          {/* Section 9: Competitive Programming Hub (LeetCode, Codeforces, AtCoder, HackerRank) */}
           <CompetitiveProfiles />
-        </Suspense>
 
-        {/* Section 10: Cyber UNIX Mainframe Terminal */}
-        <section id="terminal" className="py-20 relative">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-xl mx-auto mb-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffb703]/10 border border-[#ffb703]/25 text-[#ffb703] text-xs font-mono mb-2 shadow-sm">
-                <Terminal className="w-3.5 h-3.5 text-[#ffb703]" />
-                <span>INTERACTIVE CLI INTERFACE</span>
+          {/* Section 10: Cyber UNIX Mainframe Terminal */}
+          <section id="terminal" className="py-20 relative">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-xl mx-auto mb-10">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffb703]/10 border border-[#ffb703]/25 text-[#ffb703] text-xs font-mono mb-2 shadow-sm">
+                  <Terminal className="w-3.5 h-3.5 text-[#ffb703]" />
+                  <span>INTERACTIVE CLI INTERFACE</span>
+                </div>
+                <h2 className="text-3xl font-extrabold text-[#f4f1ea] tracking-tight">
+                  Mainframe <span className="bg-gradient-to-r from-[#ffb703] via-[#ff6b35] to-[#ffb703] bg-clip-text text-transparent">Shell Emulator</span>
+                </h2>
+                <p className="mt-2 text-xs md:text-sm text-[#9a9aa8]">
+                  Execute live system calls with command history, tab completion, theme switcher, and diagnostics.
+                </p>
               </div>
-              <h2 className="text-3xl font-extrabold text-[#f4f1ea] tracking-tight">
-                Mainframe <span className="bg-gradient-to-r from-[#ffb703] via-[#ff6b35] to-[#ffb703] bg-clip-text text-transparent">Shell Emulator</span>
-              </h2>
-              <p className="mt-2 text-xs md:text-sm text-[#9a9aa8]">
-                Execute live system calls with command history, tab completion, theme switcher, and diagnostics.
-              </p>
-            </div>
 
-            <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
               <InteractiveTerminal />
-            </Suspense>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        {/* Section 11: Execution Roadmap & Mainframe Specs */}
-        <Suspense fallback={<div className="min-h-[500px]" aria-hidden="true" />}>
+          {/* Section 11: Execution Roadmap & Mainframe Specs */}
           <RoadmapAndSpecs />
-        </Suspense>
 
-        {/* Section 12: Contact & Direct Uplink */}
-        <Suspense fallback={<div className="min-h-[500px]" aria-hidden="true" />}>
+          {/* Section 12: Contact & Direct Uplink */}
           <ContactSection />
         </Suspense>
 
@@ -167,10 +169,33 @@ export function App() {
         </button>
       )}
 
-      {/* Interactive AI Voice & Knowledge Assistant */}
-      <Suspense fallback={null}>
-        <AiVoiceAssistant />
-      </Suspense>
+      {/* Interactive AI Voice & Knowledge Assistant (deferred until user opens) */}
+      {assistantMounted ? (
+        <Suspense fallback={null}>
+          <AiVoiceAssistant initialOpen={true} />
+        </Suspense>
+      ) : (
+        <div className="fixed bottom-6 right-6 z-40">
+          <button
+            type="button"
+            onClick={() => setAssistantMounted(true)}
+            className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#10121a]/95 hover:bg-[#171a25] border border-[#ffb703]/40 text-[#ffb703] shadow-2xl shadow-[#ffb703]/20 backdrop-blur-xl transition-all duration-300 transform hover:scale-105 focus:outline-none"
+            aria-label="Open J.A.R.V.I.S. AI Assistant (Shortcut: /)"
+            title="Open J.A.R.V.I.S. (Press /)"
+          >
+            <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#ffb703] to-[#ff6b35] flex items-center justify-center p-0.5 shadow-md shadow-[#ffb703]/40">
+              <Bot className="w-4 h-4 text-[#07080d]" />
+            </div>
+            <span className="font-mono font-bold text-xs tracking-wider text-[#f4f1ea] group-hover:text-[#ffb703] transition-colors">
+              J.A.R.V.I.S.
+            </span>
+            <span className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-white/[0.08] text-[10px] font-mono text-[#9a9aa8]">
+              /
+            </span>
+            <span className="w-2 h-2 rounded-full bg-[#34d399] animate-pulse" />
+          </button>
+        </div>
+      )}
 
       {/* Upgraded Semantic Footer */}
       <footer className="py-12 bg-[#07080d] border-t border-white/[0.08] text-xs font-mono text-[#9a9aa8] relative z-10">

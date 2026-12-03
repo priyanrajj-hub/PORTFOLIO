@@ -39,7 +39,7 @@ export const ExperienceSection: React.FC = () => {
           {EXPERIENCE_DATA.map((exp) => (
             <div
               key={exp.id}
-              className="p-6 rounded-2xl bg-[#10121a]/90 border border-white/10 hover:border-amber-400/40 transition-all duration-300 flex flex-col justify-between shadow-xl backdrop-blur-sm group hover:shadow-2xl hover:shadow-amber-500/10"
+              className="p-6 rounded-2xl bg-[#10121a]/95 border border-white/10 hover:border-amber-400/40 transition-all duration-300 flex flex-col justify-between shadow-xl group hover:shadow-2xl hover:shadow-amber-500/10"
             >
               <div>
                 <div className="flex items-start justify-between gap-4 mb-3">

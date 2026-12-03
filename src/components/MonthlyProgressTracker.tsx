@@ -136,10 +136,10 @@ export const MonthlyProgressTracker: React.FC = () => {
           {MONTHLY_LOGS.map((item, idx) => (
             <div
               key={idx}
-              className={`p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between backdrop-blur-sm ${
+              className={`p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${
                 item.status === 'In Progress'
                   ? 'bg-[#10121a]/95 border-amber-400/35 shadow-xl shadow-amber-500/10'
-                  : 'bg-[#10121a]/80 border-white/8 hover:border-white/20'
+                  : 'bg-[#10121a]/90 border-white/8 hover:border-white/20'
               }`}
             >
               <div>
@@ -151,7 +151,7 @@ export const MonthlyProgressTracker: React.FC = () => {
                   <span
                     className={`text-[10px] font-mono px-2 py-0.5 rounded-full uppercase font-bold ${
                       item.status === 'In Progress'
-                        ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40 animate-pulse'
+                        ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40'
                         : 'bg-white/10 text-[#9a9aa8] border border-white/5'
                     }`}
                   >

@@ -100,7 +100,11 @@ export const RoadmapAndSpecs: React.FC = () => {
 
         {/* Workspace Hardware Environment (Section 13 Content Honesty) */}
         <div id="specs" className="rounded-2xl p-6 sm:p-8 bg-[#10121a]/95 border border-white/[0.08] relative overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#ffb703]/5 rounded-full blur-3xl pointer-events-none" />
+          <div
+            className="absolute top-0 right-0 w-96 h-96 rounded-full pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(255, 183, 3, 0.06) 0%, transparent 70%)' }}
+            aria-hidden="true"
+          />
 
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
             <div>

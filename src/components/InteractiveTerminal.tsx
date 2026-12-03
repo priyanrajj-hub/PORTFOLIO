@@ -329,7 +329,7 @@ export const InteractiveTerminal: React.FC = () => {
   };
 
   return (
-    <div className="w-full rounded-2xl overflow-hidden border border-white/10 bg-[#07080d]/95 shadow-2xl backdrop-blur-xl">
+    <div className="w-full rounded-2xl overflow-hidden border border-white/10 bg-[#07080d]/95 shadow-2xl">
       {/* Terminal Title Bar */}
       <div className="flex items-center justify-between px-4 py-3 bg-[#10121a] border-b border-white/8">
         <div className="flex items-center space-x-2">

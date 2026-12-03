@@ -69,7 +69,7 @@ export const ContactSection: React.FC = () => {
           <div className="lg:col-span-5 space-y-4">
             
             {/* Primary Email Card */}
-            <div className="p-6 rounded-2xl bg-[#10121a]/90 border border-white/10 hover:border-amber-400/40 shadow-xl backdrop-blur-sm transition">
+            <div className="p-6 rounded-2xl bg-[#10121a]/95 border border-white/10 hover:border-amber-400/40 shadow-xl transition">
               <span className="text-xs font-mono text-[#9a9aa8] block mb-1">Direct Secure Email</span>
               <div className="flex items-center justify-between gap-2 mt-2">
                 <span className="text-base font-bold text-[#f4f1ea] font-mono">{PERSONAL_INFO.links.email}</span>
@@ -176,7 +176,7 @@ export const ContactSection: React.FC = () => {
 
           {/* Interactive Uplink Form */}
           <div className="lg:col-span-7">
-            <div className="p-8 rounded-2xl bg-[#10121a]/95 border border-white/10 shadow-2xl backdrop-blur-xl">
+            <div className="p-8 rounded-2xl bg-[#10121a]/95 border border-white/10 shadow-2xl">
               <h3 className="text-xl font-bold text-[#f4f1ea] mb-2">Send Instant Transmission</h3>
               <p className="text-xs text-[#9a9aa8] mb-6">Dispatch a direct query or invitation directly to Priyanraj J's personal inbox.</p>
 
