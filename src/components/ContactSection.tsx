@@ -9,7 +9,7 @@ import {
   Code2, 
   Sparkles 
 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, InstagramIcon } from './BrandIcons';
+import { GithubIcon, LinkedinIcon, InstagramIcon, RedditIcon } from './BrandIcons';
 import confetti from 'canvas-confetti';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
@@ -149,10 +149,26 @@ export const ContactSection: React.FC = () => {
               </a>
 
               <a
+                href={PERSONAL_INFO.links.reddit}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 rounded-xl bg-[#10121a]/80 border border-white/10 hover:border-orange-400/40 transition group flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between text-orange-400 mb-2">
+                  <RedditIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                  <ExternalLink className="w-3.5 h-3.5 text-[#9a9aa8] group-hover:text-orange-400" />
+                </div>
+                <div>
+                  <span className="text-xs font-semibold text-[#f4f1ea] block">Reddit</span>
+                  <span className="text-[11px] text-[#9a9aa8] font-mono">u/BatConfident4079</span>
+                </div>
+              </a>
+
+              <a
                 href={PERSONAL_INFO.links.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 rounded-xl bg-[#10121a]/80 border border-white/10 hover:border-emerald-500/40 transition group flex flex-col justify-between"
+                className="p-4 rounded-xl bg-[#10121a]/80 border border-white/10 hover:border-emerald-500/40 transition group flex flex-col justify-between col-span-2"
               >
                 <div className="flex items-center justify-between text-emerald-400 mb-2">
                   <Phone className="w-5 h-5 group-hover:scale-110 transition-transform" />

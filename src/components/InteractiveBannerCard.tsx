@@ -78,7 +78,7 @@ export const InteractiveBannerCard: React.FC = () => {
                 </div>
                 <div className="mt-3 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-amber-300">
                   <span>IEEE Webmaster</span>
-                  <span>II nd Year</span>
+                  <span>II Year (Sem IV)</span>
                 </div>
               </div>
 
@@ -118,16 +118,16 @@ export const InteractiveBannerCard: React.FC = () => {
               <span className="text-xs font-mono text-[#9a9aa8] block mb-2">TECHNICAL FOUNDATION:</span>
               <div className="flex flex-wrap gap-2 text-xs font-mono">
                 {[
-                  'C (Strict ANSI)',
-                  'C++',
+                  'C / C++17',
+                  'Rust (C-ABI FFI)',
                   'Python 3',
-                  'LinUCB Bandit Algorithms',
-                  'BLE 5.0 Core',
-                  'Satellite Multispectral NDVI',
-                  'Vercel Edge Cloud',
-                  'Arduino / ESP32',
-                  'Oracle SQL',
-                  'React 19 / TypeScript'
+                  'React 19 / Next.js 15',
+                  'Atlassian Forge & Rovo',
+                  'Raspberry Pi 4 & OpenCV',
+                  'Conformal Prediction',
+                  'LinUCB Bandits',
+                  'ESP32 & BLE 5.0',
+                  'Vercel Edge Cloud'
                 ].map((skill) => (
                   <span
                     key={skill}

@@ -6,9 +6,9 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   'Programming Languages': <Code2 className="w-4 h-4 text-[#ffb703]" />,
   'Machine Learning & Data Science': <Cpu className="w-4 h-4 text-[#ff6b35]" />,
   'Embedded Systems & Hardware': <Terminal className="w-4 h-4 text-[#ffb703]" />,
-  'Web & Cloud Platforms': <Globe className="w-4 h-4 text-[#ff6b35]" />,
-  'DevOps & Engineering Practices': <Wrench className="w-4 h-4 text-[#ffb703]" />,
-  'Core Computer Science & Theory': <Sparkles className="w-4 h-4 text-[#ffb703]" />,
+  'Web & Backend Technologies': <Globe className="w-4 h-4 text-[#ff6b35]" />,
+  'DevOps & Engineering Practice': <Wrench className="w-4 h-4 text-[#ffb703]" />,
+  'Core Computer Science': <Sparkles className="w-4 h-4 text-[#ffb703]" />,
 };
 
 export const SkillsSection: React.FC = () => {

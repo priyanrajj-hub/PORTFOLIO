@@ -149,7 +149,7 @@ flowchart TD
 │   │   ├── certificates.ts             # Authenticated credentials data
 │   │   ├── jarvisDataset.ts            # Grounded knowledge base
 │   │   ├── portfolioData.ts            # Unified developer profile
-│   │   ├── projects.ts                 # 9 verified engineering projects
+│   │   ├── projects.ts                 # 22 verified engineering projects
 │   │   ├── skills.ts                   # Categorized technical skills
 │   │   └── voices.ts                   # Licensed stock voice configurations & presets
 │   ├── theme.ts                        # Shared palette constants
@@ -231,6 +231,7 @@ npm run build     # Compile optimized production bundle
 - **Email**: [priyanrajj@gmail.com](mailto:priyanrajj@gmail.com)
 - **LinkedIn**: [linkedin.com/in/priyanraj](https://www.linkedin.com/in/priyanraj)
 - **GitHub**: [github.com/priyanrajj-hub](https://github.com/priyanrajj-hub)
+- **Reddit**: [reddit.com/u/BatConfident4079](https://www.reddit.com/u/BatConfident4079)
 - **LeetCode**: [leetcode.com/PRIYANRAJ](https://leetcode.com/PRIYANRAJ)
 - **Message Direct**: [WhatsApp Uplink](https://wa.me/917810012708)
 

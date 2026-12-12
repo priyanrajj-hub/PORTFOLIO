@@ -9,15 +9,15 @@ export const getResumeUrl = (): string => {
     if (pathname.toLowerCase().startsWith('/portfolio')) {
       const match = pathname.match(/^(\/[^/]+)/);
       const prefix = match ? match[1] : '/PORTFOLIO';
-      return `${prefix}/resume.pdf?v=20261128`;
+      return `${prefix}/resume.pdf?v=20261212`;
     }
     const base = import.meta.env.BASE_URL || './';
     if (base === './') {
-      return './resume.pdf?v=20261128';
+      return './resume.pdf?v=20261212';
     }
-    return `${base.replace(/\/$/, '')}/resume.pdf?v=20261128`;
+    return `${base.replace(/\/$/, '')}/resume.pdf?v=20261212`;
   }
-  return './resume.pdf?v=20261128';
+  return './resume.pdf?v=20261212';
 };
 
 export const RESUME_FILENAME = 'Priyanraj_J_Resume.pdf';

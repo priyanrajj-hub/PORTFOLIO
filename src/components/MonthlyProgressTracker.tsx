@@ -17,61 +17,68 @@ interface MonthlyUpdate {
 
 const MONTHLY_LOGS: MonthlyUpdate[] = [
   {
-    month: 'October 2026 (Current Cycle)',
-    focus: 'Satellite Imagery Telemetry & Capstone LinUCB Optimization',
-    summary: 'Active development on Canopy AGRISENSE satellite telemetry pipelines and fine-tuning LinUCB reinforcement learning bandit weights for OS process scheduling capstone.',
+    month: 'December 2026 (Current Cycle)',
+    focus: 'Edge IDS (C++/Rust), Atlassian Forge AI & Autonomous Robotics',
+    summary: 'Shipped Amrita CCE Sem IV Attendance & Cited RAG PWA, SHIPMIND AI for Atlassian Codegeist 2026, Raspberry Pi 4 Edge IDS with C++17 & Rust inference kernels, and Meta Monkey 4WD OpenCV Robot.',
     keyCommits: [
-      'Pushed multispectral solar reflectance mapping to Canopy AGRISENSE repository',
-      'Integrated LinUCB Contextual Multi-Armed Bandit into AI-DAX Lite OS simulator',
-      'Published new responsive 3D WebGL architecture and GitHub Actions deployment',
+      'Shipped CCE-SEM-4- PWA with deterministic R.12 engine & zero-PII verified RAG guard',
+      'Built SHIPMIND AI (Atlassian Forge + Rovo Agents + Teamwork Graph) for Codegeist 2026',
+      'Accelerated RPi4 Edge IDS (ML-PROJECT-) 600x via C++17 & Rust C-ABI FFI kernels',
+      'Deployed Meta Monkey 4WD OpenCV + Arduino 500ms watchdog simulator (93% test cov)',
     ],
     metrics: [
-      { label: 'Commits in Oct', value: '28+ pushes' },
-      { label: 'Repos Updated', value: '4 core repos' },
-      { label: 'Active Status', value: 'High Velocity' },
+      { label: 'New Flagships', value: '5 Live Deployments' },
+      { label: 'Total Repos', value: '29 Public Repos' },
+      { label: 'Active Status', value: 'Peak Velocity' },
     ],
     status: 'In Progress',
   },
   {
+    month: 'November 2026',
+    focus: 'Quant Trading Terminals, 3D WebGL Analytics & Audio DSP',
+    summary: 'Delivered Royals Intelligence OS (SupeRR Selector S2), AIZEN Hologram RGB Audio Player, Ada AI Round-5 Kubernetes platform, APAAR-Verify FastAPI microservices, and AI-DAX Lite 79-test suite.',
+    keyCommits: [
+      'Deployed Royals Intelligence OS (RR-HACK-) 3D WebGL stadium & 15 Pytests on Vercel',
+      'Launched AIZEN Web Audio 6-band EQ + 60fps FFT Hologram stage & IndexedDB vault',
+      'Hardened APAAR-Verify (SIH 2026) with 4 FastAPI microservices & Playwright E2E',
+      'Completed AI-DAX Lite OS LinUCB scheduler (79 Pytests) & BLE zero-trust audit',
+    ],
+    metrics: [
+      { label: 'Production Apps', value: '6 Live on Vercel' },
+      { label: 'Test Suites', value: '175+ Passing Tests' },
+      { label: 'Security Audits', value: 'Firestore + CodeQL' },
+    ],
+    status: 'Completed',
+  },
+  {
+    month: 'October 2026',
+    focus: 'Satellite Imagery Telemetry & Adaptive Digital Mastery',
+    summary: 'Finalized Canopy AGRISENSE Sentinel-2 NDVI + ESP32-S3 FDC1004 conformal prediction pipeline and launched Mahābhārata ADM 15-chapter AI learning platform.',
+    keyCommits: [
+      'Merged 7 MLOps validation commits to Canopy AGRISENSE & review2 hardware node',
+      'Deployed Mahābhārata ADM (MAOM-PROJECT-2-ADM) with Mermaid mindmaps & Gemini tutor',
+      'Updated priyanrajj-hub developer profile, tech stack, and roadmap telemetry',
+    ],
+    metrics: [
+      { label: 'MLOps Pipeline', value: '7 Verified Commits' },
+      { label: 'Hardware Node', value: 'ESP32-S3 + FDC1004' },
+      { label: 'Deployments', value: 'Vercel + Pages' },
+    ],
+    status: 'Completed',
+  },
+  {
     month: 'September 2026',
-    focus: 'Mathematical Optimization Heuristics & Research Expo Capstone',
-    summary: 'Architected Mahābhārata Adaptive Digital Mastery (ADM) linear optimization suite with automated GitHub CI pipelines and graph-theoretic friend recommendation similarity matrices.',
+    focus: 'Graph Link Prediction Lab, C Memory 3D & Decision Simulation',
+    summary: 'Built billion-scale Friend Recommendation Lab (BFS, Adamic-Adar, PPR, Two-Tower ANN), Chakravyūha incomplete-information decision engine (86 tests), and C Helpdesk 3D visualizer.',
     keyCommits: [
-      'Configured GitHub Actions CI pipeline for MAOM-PROJECT-2-ADM optimization algorithms',
-      'Refactored Adamic-Adar and Jaccard graph traversal algorithms for B.Tech Research Expo 23',
+      'Shipped ds-capstone-researchexploration interactive graph & ANN ranking lab',
+      'Implemented helpdesk.c FIFO linked-list + 17-bucket hash table with 3D WebGL UI',
+      'Verified Chakravyūha deterministic TypeScript engine with 86 Vitest tests',
     ],
     metrics: [
-      { label: 'CI Success Rate', value: '100% Pass' },
-      { label: 'Expo Project', value: 'Completed' },
-      { label: 'Languages', value: 'C++, Python, TypeScript' },
-    ],
-    status: 'Completed',
-  },
-  {
-    month: 'August 2026',
-    focus: 'Oracle Database Certification & Operating Systems Systems Study',
-    summary: 'Achieved official Oracle Databases for Developers: Foundations accreditation and completed extensive POSIX thread synchronization experiments.',
-    keyCommits: [
-      'Validated Oracle SQL relational schemas and relational performance queries',
-      'Completed NPTEL Introduction to Operating Systems kernel algorithms review',
-    ],
-    metrics: [
-      { label: 'License Earned', value: 'Oracle Foundations' },
-      { label: 'Systems Mastery', value: 'POSIX Threads & Memory' },
-    ],
-    status: 'Completed',
-  },
-  {
-    month: 'July 2026',
-    focus: 'IEEE Amrita Chennai Webmaster Appointment & Hackathons',
-    summary: 'Appointed Webmaster for IEEE Amrita Chennai Student Branch; participated in System Siege, Ethos, and RIT Hackathons.',
-    keyCommits: [
-      'Deployed IEEE Amrita Chennai digital portal updates and event management pipeline',
-      'Completed Ethos Hackathon rapid prototyping MVP sprint',
-    ],
-    metrics: [
-      { label: 'Leadership', value: 'IEEE Webmaster Appointed' },
-      { label: 'Hackathons', value: '3 Arenas Participated' },
+      { label: 'Unit Tests', value: '86 Vitest Passing' },
+      { label: 'Core Systems', value: 'Pure C + WebGL' },
+      { label: 'Algorithms', value: 'BFS, PPR, Adamic-Adar' },
     ],
     status: 'Completed',
   },
@@ -79,6 +86,8 @@ const MONTHLY_LOGS: MonthlyUpdate[] = [
 
 export const MonthlyProgressTracker: React.FC = () => {
   const [liveEventCount, setLiveEventCount] = useState<number>(30);
+  const [repoCount, setRepoCount] = useState<number>(29);
+  const [followerCount, setFollowerCount] = useState<number>(42);
   const [lastSyncTime, setLastSyncTime] = useState<string>('Verified snapshot');
   const [syncing, setSyncing] = useState<boolean>(false);
   const [rateLimited, setRateLimited] = useState<boolean>(false);
@@ -87,13 +96,21 @@ export const MonthlyProgressTracker: React.FC = () => {
     if (rateLimited) return;
     setSyncing(true);
     try {
-      const res = await fetch('https://api.github.com/users/priyanrajj-hub/events/public?per_page=15');
-      if (res.ok) {
-        const data = await res.json();
+      const [userRes, eventsRes] = await Promise.all([
+        fetch('https://api.github.com/users/priyanrajj-hub'),
+        fetch('https://api.github.com/users/priyanrajj-hub/events/public?per_page=30'),
+      ]);
+      if (userRes.ok) {
+        const userData = await userRes.json();
+        if (typeof userData.public_repos === 'number') setRepoCount(userData.public_repos);
+        if (typeof userData.followers === 'number') setFollowerCount(userData.followers);
+      }
+      if (eventsRes.ok) {
+        const data = await eventsRes.json();
         setLiveEventCount(data.length);
         setLastSyncTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
       } else {
-        if (res.status === 403 || res.status === 429) {
+        if (eventsRes.status === 403 || eventsRes.status === 429 || userRes.status === 403 || userRes.status === 429) {
           setRateLimited(true);
         }
         setLastSyncTime('Cached snapshot (GitHub API limit)');
@@ -131,7 +148,7 @@ export const MonthlyProgressTracker: React.FC = () => {
               className="px-4 py-2 rounded-xl bg-[#141722] border border-white/10 text-xs font-mono text-amber-300 hover:bg-[#1c2030] hover:border-amber-400/40 transition flex items-center gap-2 shadow-lg"
             >
               <RefreshCw className={`w-3.5 h-3.5 text-amber-400 ${syncing ? 'animate-spin' : ''}`} />
-              <span>Sync Telemetry (Active: {liveEventCount} Pushes)</span>
+              <span>Sync Telemetry ({repoCount} Repos • {followerCount} Followers • {liveEventCount} Events)</span>
             </button>
           </div>
         </div>

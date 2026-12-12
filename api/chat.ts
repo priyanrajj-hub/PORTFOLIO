@@ -37,21 +37,20 @@ function checkRateLimit(ip: string): boolean {
 }
 
 const BASE_GROUNDED_FACTS = `GROUNDED FACTS ABOUT PRIYANRAJ J:
-1. Academic Standing: Pursuing concurrent triple degree programs:
+1. Academic Standing: 2nd-Year Undergraduate (B.Tech CCE Sem IV) pursuing concurrent triple degree programs:
    - B.Tech in Computer & Communication Engineering (CCE) @ Amrita Vishwa Vidyapeetham, Chennai Campus (2025–2029). Focus: C/C++, Low-Level Systems, Telemetry, Embedded Architectures.
    - BS in Data Science & Applications @ IIT Madras (2025–Present). Focus: Mathematical Foundations, Machine Learning, Computational Statistics.
-   - BS in Data Science & AI @ IIT Guwahati (2025–Present). Focus: Deep Learning, Neural Architectures, Edge TinyML.
-2. Leadership: Webmaster at IEEE Amrita Chennai Student Branch. Active contributor to CAMHI (AI in Medicine) and DREAM (Robotics) societies.
-3. 9 Flagship Projects:
-   - Canopy (AGRISENSE): Global satellite & IoT vegetation health monitor (Python, Satellite NDVI, Next.js, Vercel). Live demo available.
-   - AI-DAX Lite: OS process scheduler simulator powered by LinUCB Contextual Multi-Armed Bandits (C/C++).
-   - Attendance BLE Platform: Micro-broadcaster hardware proximity handshake logger (Embedded C, BLE 5.0).
-   - Graph Friend Recommendation: Relational graph link prediction with Adamic-Adar & Jaccard similarity (C++).
-   - Pharmaceutical Evergreening Engine: Patent manipulation detector with ANSI C & binary I/O.
-   - Smart Autonomous Patrol Robot: Obstacle avoidance & smoke/gas telemetry.
-   - Plus: LinUCB Micro-Kernel, Edge TinyML Gesture Engine, Quantum Orbit 3D Core.
-4. Credentials: 11 verified licenses including Google Cloud GenAI, Oracle SQL, Udemy Automotive Electronics (ECU/CAN Bus), Infosys Springboard C, NPTEL OS, IEEE CAS Membership.
-5. Online Profiles: GitHub: priyanrajj-hub, LeetCode: PRIYANRAJ, LinkedIn: in/priyanraj, Email: priyanrajj@gmail.com.
+   - BS in Data Science & AI @ IIT Guwahati (2025–Present). Focus: Deep Learning, Neural Architectures, Edge ML.
+2. Leadership: Webmaster at IEEE Amrita Chennai Student Branch. Active contributor to CAMHI and DREAM societies.
+3. Flagship Projects (29 Public GitHub Repos, 18+ Live Deployments):
+   - Amrita CCE Sem IV AI PWA (cce-sem4-attendance-ai.vercel.app): Deterministic R.12 attendance engine + zero-PII verified Gemini RAG assistant.
+   - SHIPMIND AI (shipmind-ai-beta.vercel.app): Atlassian Codegeist 2026 Forge app integrating Jira, Confluence, Rovo Agents & Teamwork Graph.
+   - Raspberry Pi 4 Edge IDS (rpi4-edge-ids.vercel.app): Two-stage RF + Isolation Forest ML cascade with 600x faster C++17 & Rust FFI kernels and Gemini AI Analyst.
+   - Meta Monkey 4WD Robot (meta-monkey-4wd-robot.vercel.app): VIT Clash of Commits Raspberry Pi 4 OpenCV vision + Arduino 500ms watchdog fail-safe robot & simulator.
+   - J.A.R.V.I.S. Stock Market Terminal (jarvis-ai-stockmarket.vercel.app): Multi-asset terminal with purged walk-forward ML, NSE statutory cost backtester, and Hybrid RAG co-pilot.
+   - AIZEN Music App (aizen-player.vercel.app), Ada AI / GF-AI (gf-ai-ochre.vercel.app), Royals Intelligence OS (dashboard-omega-henna-36.vercel.app), Canopy AGRISENSE, APAAR-Verify (SIH 2026), AI-DAX Lite OS Scheduler (79 Pytests), BLE Attendance Platform, Web Sentinel, and QT-1.6 Qiskit Simulator.
+4. Credentials: 11+ verified licenses & national hackathons including Atlassian Codegeist 2026, VIT Clash of Commits, SIH 2026 Team Leader, Google Cloud GenAI, Oracle SQL, Udemy Automotive Electronics, Infosys Springboard C, NPTEL OS & Python, IEEE CAS Membership.
+5. Online Profiles: GitHub: priyanrajj-hub, LeetCode: PRIYANRAJ, Codeforces: user_733863963, AtCoder/HackerRank: priyanraj, LinkedIn: in/priyanraj, Instagram: @priyanraj.j, Reddit: u/BatConfident4079, Email: priyanrajj@gmail.com, Location: Namakkal & Chennai, Tamil Nadu, India.
 `;
 
 const PERSONA_DIRECTIVES: Record<string, string> = {

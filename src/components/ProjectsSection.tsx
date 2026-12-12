@@ -82,7 +82,7 @@ export const ProjectsSection: React.FC = () => {
               Production <span className="bg-gradient-to-r from-[#ffb703] via-[#ff6b35] to-[#ffb703] bg-clip-text text-transparent">Systems & Projects</span>
             </h2>
             <p className="mt-3 text-[#9a9aa8] max-w-2xl text-sm md:text-base leading-relaxed">
-              Real-world systems spanning AI process scheduling with LinUCB bandits, BLE proximity micro-beacons, and global satellite vegetation telemetry on Vercel. Click any card for detailed architectural specifications.
+              22+ engineered systems across edge intrusion detection (C++17 &amp; Rust), Atlassian Forge AI, 4WD OpenCV robotics, LinUCB OS scheduling, quant ML, and full-stack cloud deployments. Click any card for detailed specifications.
             </p>
           </div>
 

@@ -217,7 +217,7 @@ export const HeroSection: React.FC = () => {
             </p>
 
             <p className="text-sm text-[#9a9aa8] leading-relaxed max-w-xl">
-              Engineering context-aware LinUCB multi-armed bandit OS schedulers, satellite multispectral vegetation monitors (Canopy), and hardware BLE proximity platforms with strict ANSI C and Python.
+              Engineering Raspberry Pi 4 edge intrusion detection with C++17 &amp; Rust kernels, Atlassian Forge AI agents, autonomous 4WD OpenCV robotics, LinUCB OS schedulers, and satellite telemetry.
             </p>
 
             {/* Two Main CTAs (Section 4) */}
@@ -279,8 +279,8 @@ export const HeroSection: React.FC = () => {
                 <span className="text-xs font-bold text-[#f4f1ea]">Embedded & AI</span>
               </div>
               <div className="p-3 rounded-xl bg-[#10121a]/80 border border-white/[0.06]">
-                <span className="text-[10px] font-mono text-[#9a9aa8] block">Projects</span>
-                <span className="text-xs font-bold text-[#ffb703]">9+ Production</span>
+                <span className="text-[10px] font-mono text-[#9a9aa8] block">GitHub &amp; Live</span>
+                <span className="text-xs font-bold text-[#ffb703]">29 Repos • 18+ Live</span>
               </div>
               <div className="p-3 rounded-xl bg-[#10121a]/80 border border-white/[0.06]">
                 <span className="text-[10px] font-mono text-[#9a9aa8] block">Leadership</span>

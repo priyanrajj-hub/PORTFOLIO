@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { Terminal, Shield, ArrowUp, Mail, Code2, FileText, Bot } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, InstagramIcon } from './components/BrandIcons';
+import { GithubIcon, LinkedinIcon, InstagramIcon, RedditIcon } from './components/BrandIcons';
 import { PERSONAL_INFO } from './data/portfolioData';
 import { getResumeUrl, RESUME_FILENAME } from './utils/resume';
 
@@ -311,6 +311,15 @@ export function App() {
                 aria-label="Instagram Profile"
               >
                 <InstagramIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={PERSONAL_INFO.links.reddit}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-xl bg-[#10121a] hover:bg-[#171a25] text-[#9a9aa8] hover:text-[#ff6b35] border border-white/[0.08] hover:border-[#ff6b35]/40 transition"
+                aria-label="Reddit Profile"
+              >
+                <RedditIcon className="w-4 h-4" />
               </a>
               <a
                 href={`mailto:${PERSONAL_INFO.links.email}`}

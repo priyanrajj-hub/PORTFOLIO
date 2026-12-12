@@ -187,7 +187,7 @@ def build_pdf(filename):
     ]
     
     contacts_html = (
-        '<b>Location:</b> Chennai, Tamil Nadu, India &nbsp;|&nbsp; '
+        '<b>Location:</b> Namakkal &amp; Chennai, TN, India &nbsp;|&nbsp; '
         '<b>Email:</b> <a href="mailto:priyanrajj@gmail.com" color="#0F172A"><u>priyanrajj@gmail.com</u></a><br/>'
         '<b>Portfolio:</b> <a href="https://priyanrajj-hub.github.io/PORTFOLIO/" color="#0F172A"><u>priyanrajj-hub.github.io/PORTFOLIO</u></a> &nbsp;|&nbsp; '
         '<b>LinkedIn:</b> <a href="https://linkedin.com/in/priyanraj" color="#0F172A"><u>linkedin.com/in/priyanraj</u></a><br/>'
@@ -215,12 +215,12 @@ def build_pdf(filename):
     # --- PROFESSIONAL SUMMARY ---
     story.extend(section_divider("Professional Summary"))
     summary_text = (
-        "First-year B.Tech Computer and Communication Engineering student at Amrita Vishwa Vidyapeetham, Chennai, "
+        "Second-year B.Tech Computer and Communication Engineering (Sem IV) student at Amrita Vishwa Vidyapeetham, Chennai, "
         "concurrently pursuing two online BS degrees in <b>Data Science &amp; Applications (IIT Madras)</b> and "
         "<b>Data Science &amp; AI (IIT Guwahati)</b>. Interdisciplinary systems engineer building complete, verifiable solutions: "
-        "custom sensor hardware (ESP32, capacitive sensing, EIS), resilient data pipelines (Sentinel Hub satellite time series), "
-        "statistically calibrated machine learning (conformal prediction), thoroughly tested backends, and deployed cloud dashboards. "
-        "Team Leader for Smart India Hackathon 2026 (Team META MONKEY) and active IEEE contributor. "
+        "edge ML inference kernels (C++17, Rust FFI, Raspberry Pi 4), custom sensor hardware (ESP32-S3, FDC1004, EIS), "
+        "Atlassian Forge AI apps, autonomous 4WD OpenCV robotics, and deployed full-stack cloud platforms (29 public repos, 18+ live apps). "
+        "Team Leader for Smart India Hackathon 2026 (Team META MONKEY) and Webmaster at IEEE Amrita Chennai. "
         "Seeking a <b>Summer 2027 Internship</b> in AI/ML, Data Science, Embedded Systems, or Software Engineering."
     )
     story.append(Paragraph(summary_text, body_style))
@@ -270,12 +270,12 @@ def build_pdf(filename):
     # --- TECHNICAL SKILLS ---
     story.extend(section_divider("Technical Skills"))
     skills_data = [
-        ("Programming Languages:", "Python, C, C++, JavaScript, TypeScript, Dart, SQL, HTML5/CSS3"),
-        ("Machine Learning &amp; Data:", "scikit-learn (Random Forest), LightGBM, Conformal Prediction, NDVI Satellite Time Series (Sentinel Hub), Walk-Forward Validation, RAG Pipelines, Model Evaluation"),
-        ("Embedded Systems &amp; Hardware:", "ESP32, Arduino, FDC1004 Capacitive Sensing, AD9833 Waveform Generator, ADS1115 ADC, DHT11, MQ Gas, LDR, Rain, Sound, IR &amp; Ultrasonic Sensors, Wiring &amp; Documentation"),
-        ("Web, Backend &amp; Cloud:", "React 19, Three.js, Flask, FastAPI, Streamlit, Node.js, REST APIs, Firebase (Firestore, Auth), SQLite, Flutter, Vercel, GitHub Pages"),
-        ("Engineering Practice &amp; Security:", "Git/GitHub, GitHub Actions CI/CD, Automated Testing, Linux, MLOps Validation, Security Auditing (Firestore Security Rules, RBAC, Vulnerability Analysis)"),
-        ("Core Computer Science:", "Data Structures &amp; Algorithms (FIFO Queues, Dynamic Linked Lists, Graphs), LeetCode Practice, OS CPU Scheduling Concepts")
+        ("Programming Languages:", "Python, C, C++17, Rust (C-ABI FFI), TypeScript, JavaScript, Dart, SQL, HTML5/CSS3"),
+        ("Machine Learning &amp; Data:", "scikit-learn (Random Forest, Isolation Forest), LightGBM, Conformal Prediction, Hybrid RAG (BM25/TF-IDF), Purged Walk-Forward Validation, OpenCV, Qiskit, Sentinel Hub NDVI"),
+        ("Embedded Systems &amp; Hardware:", "Raspberry Pi 4, ESP32 / ESP32-S3, Arduino Uno, FDC1004 Capacitive, AD9833 Waveform Gen, ADS1115 ADC, 500ms Pulse Watchdog, BLE 5.0, Multi-Sensor Arrays"),
+        ("Web, Backend &amp; Cloud:", "React 19, Next.js 15, Three.js, FastAPI, WebSockets, Express, Atlassian Forge / Rovo / MCP, Firebase, PostgreSQL, Redis, Flutter, Vercel, Kubernetes/Helm"),
+        ("Engineering Practice &amp; Security:", "Git/GitHub Actions CI/CD, Pytest, Vitest, Playwright E2E, CodeQL, Docker, Linux, Security Auditing (Firestore Rules, Server-Side RBAC)"),
+        ("Core Computer Science:", "Data Structures &amp; Algorithms (FIFO Queues, Dynamic Linked Lists, Hash Tables, Graphs), LinUCB Bandits (Sherman-Morrison), OS CPU Scheduling")
     ]
     for cat, items in skills_data:
         p = Paragraph(f"<b>{cat}</b> {items}", body_style)
@@ -287,71 +287,59 @@ def build_pdf(filename):
 
     projects = [
         {
-            "name": "AGRISENSE - Multi-Layer Smart Plant Health Monitoring",
-            "meta": "Capstone (ADP) | Team of 3 (Mentor: Dr. Gayathri M) | Python, ESP32, Sentinel Hub, scikit-learn, Vercel",
+            "name": "Raspberry Pi 4 Edge Network Intrusion Detection (Two-Stage ML Cascade)",
+            "meta": "ML-PROJECT- | Python 3.12, C++17 &amp; Rust FFI, scikit-learn (RF + IF), FastAPI, Gemini AI, React 19 | rpi4-edge-ids.vercel.app",
             "bullets": [
-                "Engineered a two-layer plant stress detection system: macro field-level Sentinel Hub NDVI satellite time series coupled with an in-situ ESP32 edge node utilizing FDC1004 capacitive sensing for leaf dielectric moisture signals.",
-                "Trained a 3-class plant stressor classifier with <b>conformal prediction</b>, reporting statistically calibrated confidence sets rather than brittle single labels to prevent agricultural false alarms.",
-                "Structured ML pipeline with 7 merged validation commits: geo-spatial bounding-box matching, model-starvation checks, trainer exit guarantees, and live pipeline status telemetry.",
-                "Deployed real-time dashboard on Vercel; authored IEEE-style methodology paper, hardware feasibility report, wiring diagrams, and pitch deck for Smart India Hackathon 2026."
+                "Architected a local-first IDS across 180,000 CSE-CIC-IDS2018 flows combining supervised RandomForest classification with unsupervised IsolationForest zero-day anomaly scoring.",
+                "Accelerated inference 600x (~20.8 microseconds/window, &gt;49,000 windows/sec) using C++17 and Rust C-ABI FFI native kernels alongside a Gemini AI Security Analyst SOC dashboard."
             ]
         },
         {
-            "name": "Low-Cost Electrochemical Impedance Spectroscopy (EIS) Rig for Li-Ion Batteries",
-            "meta": "Chemistry Capstone | Open Source (MIT) | Python, ESP32, AD9833, ADS1115, scikit-learn",
+            "name": "SHIPMIND AI - Atlassian Forge Context &amp; Decision Intelligence",
+            "meta": "Atlassian Codegeist 2026 | Atlassian Forge, React Custom UI, TypeScript, Rovo Agents, MCP | shipmind-ai-beta.vercel.app",
             "bullets": [
-                "Architected an affordable INR 2,500 ($30) low-frequency EIS hardware demonstrator pairing an ESP32 with an AD9833 programmable waveform generator and ADS1115 16-bit ADC, reducing test bench costs by 90%+.",
-                "Developed a Random Forest pipeline analyzing frequency-dependent impedance response to estimate Battery State of Health (SoH) and isolate internal short-circuit signatures from dendrite growth and SEI-layer thickening.",
-                "Published hardware schematics, firmware, and Python analytics open-source to democratize battery degradation research."
+                "Engineered an Atlassian Forge platform connecting Jira issues, Confluence ADRs, dependency graphs, Rovo Agents, and Teamwork Graph for source-cited engineering risk detection.",
+                "Built a 9-screen React Custom UI console with Conflict Checker, Dependency Graph, and Rovo/MCP simulation deployed on Vercel."
             ]
         },
         {
-            "name": "APAAR-Verify - Student Academic ID Verification Platform",
-            "meta": "Smart India Hackathon 2026 | Team Leader, META MONKEY | AI/ML, Cloud, React, Vercel",
+            "name": "Amrita CCE Sem IV - Attendance, Timetable &amp; Cited AI PWA",
+            "meta": "CCE-SEM-4- | Next.js, TypeScript, Gemini Hybrid RAG, Output Verification Guard, PWA | cce-sem4-attendance-ai.vercel.app",
             "bullets": [
-                "Leading team META MONKEY for SIH 2026 (Idea ID 225558, AICTE Academic ID Verification problem statement in the AI/ML &amp; Cloud category).",
-                "Spearheading problem research, system architecture, automated student verification pipeline, and cloud deployment."
+                "Built a mobile-first PWA enforcing exact integer R.12 attendance rules (80% safety target, 75% floor) across 90 synced instructional days with offline service worker and .ics export.",
+                "Implemented a zero-PII Gemini function-calling RAG assistant protected by a deterministic output guard verifying every number and date against tool outputs."
             ]
         },
         {
-            "name": "BLE Campus Attendance Platform with Automated Security Hardening",
-            "meta": "Amrita University | Flutter, Dart, Firebase (Firestore, Auth), GitHub Actions CI/CD",
+            "name": "Meta Monkey - 4WD Autonomous Green-Line Robot &amp; Web Simulator",
+            "meta": "VIT Clash of Commits (MLH / IEEE RAS) | Raspberry Pi 4, OpenCV, Arduino Uno C++, CodeQL | meta-monkey-4wd-robot.vercel.app",
             "bullets": [
-                "Engineered a Bluetooth Low Energy (BLE) mobile attendance tracking application for automated campus classroom check-ins.",
-                "Conducted deep vulnerability auditing and eliminated critical attack vectors: privilege escalation, self-approval bypasses, PII leakage, and UID truncation; hardened Firestore security rules and client-side authentication.",
-                "Integrated automated APK static analysis and end-to-end continuous delivery pipeline using GitHub Actions."
+                "Engineered split-compute robotics: Raspberry Pi 4 OpenCV HSV dual-band centroid tracking + PID steering paired with an Arduino Uno enforcing a 500 ms pulse watchdog and latched E-Stop.",
+                "Achieved 93% automated test coverage with CI/CodeQL pipelines and an interactive client-side simulator on Vercel."
             ]
         },
         {
-            "name": "Ada - 3D Holographic AI Companion & Financial Market Analyst",
-            "meta": "Full-Stack AI Project | React 19, Three.js, VRM Avatar, Zustand, Web Scraping API",
+            "name": "J.A.R.V.I.S. AI Terminal &amp; Royals Intelligence OS (SupeRR Selector S2)",
+            "meta": "Python, FastAPI, Next.js 14, Three.js / LW Charts, Purged Walk-Forward ML, Pytest | jarvis-ai-stockmarket.vercel.app",
             "bullets": [
-                "Built full-stack interactive companion featuring a 3D VRM avatar with real-time facial expressions, morph targets, custom shaders, and glassmorphic HUD.",
-                "Implemented an automated web-scraping extraction API that sanitizes DOM trees, extracts tabular financial metrics, and feeds an episodic conversational memory engine that stores and recalls user context."
+                "Built multi-asset market terminal combining 4 deterministic quant engines, purged TimeSeriesSplit ML with NSE statutory cost backtesting, HMAC paper trading, and grounded Hybrid RAG.",
+                "Shipped Royals Intelligence OS (dashboard-omega-henna-36.vercel.app) for Rajasthan Royals &amp; Unstop S2 with 90% CI pressure analytics, AI copilot, 3D WebGL stadium, and 15 Pytests."
             ]
         },
         {
-            "name": "MarketMind - AI Quantitative Market Analyser & Pedagogical Platform",
-            "meta": "Algorithmic Platform | FastAPI, Streamlit, LightGBM, RAG Pipeline, Walk-Forward Validation",
+            "name": "AGRISENSE (Canopy) &amp; Low-Cost Battery EIS Rig",
+            "meta": "Hardware &amp; Satellite Capstones | Python, ESP32-S3, FDC1004, AD9833/ADS1115, Conformal Prediction | Vercel",
             "bullets": [
-                "Developed quantitative trading analysis and tutoring suite powered by LightGBM and a RAG-based algorithmic teacher, validated by 10 passing automated test suites.",
-                "Executed rigorous walk-forward out-of-sample backtesting on NIFTY 50, SPY, and BTC-USD, transparently reporting strategy boundaries to prevent overfitting."
+                "Merged Sentinel Hub NDVI satellite time series with ESP32-S3 FDC1004 leaf capacitance and INMP441 acoustic sensors in AGRISENSE using calibrated conformal prediction (7 MLOps commits).",
+                "Built an INR 2,500 ($30) ESP32 + AD9833 + ADS1115 Battery EIS analyzer estimating State of Health and dendrite short-circuits via Random Forest (chemistryproject-jade.vercel.app)."
             ]
         },
         {
-            "name": "Interactive 3D Systems Engineering Portfolio & J.A.R.V.I.S. Mainframe",
-            "meta": "Production Deployment | React 19, TypeScript, Three.js, Tailwind v4, Vercel Edge, GitHub Actions",
+            "name": "APAAR-Verify (SIH 2026), AI-DAX Lite OS Scheduler &amp; BLE Attendance",
+            "meta": "Team Leader (SIH Idea ID 225558) | Next.js 15, FastAPI Microservices, LinUCB Bandits, Flutter/Firebase",
             "bullets": [
-                "Engineered high-performance portfolio featuring an interactive Three.js 3D core, dual-persona voice interface, CLI terminal emulator, and real-time GitHub telemetry.",
-                "Protected Gemini API keys behind a serverless Edge proxy (/api/chat) with IP rate limiting and sanitized inputs; automated deployment to GitHub Pages and Vercel."
-            ]
-        },
-        {
-            "name": "Campus Helpdesk Management System & 3D Memory Visualizer",
-            "meta": "Core Data Structures Project | C, Pointers, Dynamic Linked Lists, WebGL 3D, Vercel",
-            "bullets": [
-                "Implemented a high-performance dynamic linked list FIFO queue in C for lab, network, and ID service routing with O(1) enqueue and O(N) query handling.",
-                "Built an accompanying interactive 3D WebGL pointer-memory visualizer demonstrating heap allocation and pointer re-linking in real time."
+                "Led team META MONKEY building APAAR-Verify (apaar-verify-seven.vercel.app): Next.js 15 + 4 FastAPI microservices, 12 Indian languages + RTL, WCAG 2.2 AA, 82% pytest-cov &amp; Playwright E2E.",
+                "Built AI-DAX Lite LinUCB O(d^2) OS scheduler (79 Pytests, FastAPI WebSockets) and zero-trust BLE 5.0 rotating-nonce attendance system with Firestore security rule hardening."
             ]
         }
     ]
@@ -369,12 +357,13 @@ def build_pdf(filename):
     # --- HACKATHONS & COMPETITIONS ---
     story.extend(section_divider("Hackathons & Technical Competitions"))
     hackathons = [
-        ("Smart India Hackathon 2026 (SIH)", "Team Leader, META MONKEY: Spearheading APAAR-Verify platform; also prepared AGRISENSE pitch deck."),
-        ("RIT Quant-A-Thon 2026", "Engineered Qiskit quantum entanglement simulation analyzing correlation statistics with project deployment."),
+        ("Atlassian Codegeist 2026", "Built SHIPMIND AI — Atlassian Forge engineering context intelligence, Rovo Agents, Teamwork Graph &amp; MCP platform."),
+        ("VIT Clash of Commits (MLH / IEEE RAS)", "Built Meta Monkey — 4WD green-line robot with Raspberry Pi 4 OpenCV vision, Arduino 500 ms watchdog &amp; web simulator."),
+        ("Rajasthan Royals SupeRR Selector S2", "Architected Royals Intelligence OS — match pressure analytics, AI Copilot &amp; 3D WebGL stadium (15 Pytests)."),
+        ("Smart India Hackathon 2026 (SIH)", "Team Leader, META MONKEY: Spearheading APAAR-Verify (Idea ID 225558) and AGRISENSE pitch deck."),
+        ("RIT Quant-A-Thon 2026", "Engineered Qiskit quantum entanglement simulation proving CHSH S = 2.8545 and Wootters concurrence decay."),
         ("National Road Safety Hackathon 2026 (IIT Madras)", "Built DriveLegal (AI legal chatbot) and RoadWatch (road-quality computer vision and sensor monitoring)."),
-        ("System Siege Hackathon (PS-005)", "Architected defacement detection platform; performed diagnostic security audits and published formal vulnerability report."),
-        ("Business & Strategy Case Competitions", "LEGO India Market-Entry (IIT BHU The Big Brand Theory); Futurepreneurs 2026 Rajneeti; Sundaram Pitch Fest Propensity Model."),
-        ("Engineering Shark Tank (Amrita IEEE CASS/SPS)", "Hardware Demonstrator: Pitched embedded edge sensing hardware prototype to faculty and industry jury.")
+        ("System Siege Hackathon (PS-005)", "Architected Web Sentinel defacement detection &amp; HTTP/TLS vulnerability platform with server-side RBAC.")
     ]
     for title, desc in hackathons:
         story.append(Paragraph(f"&bull; <b>{title}:</b> {desc}", bullet_style))
@@ -396,15 +385,13 @@ def build_pdf(filename):
     story.extend(section_divider("Core Competency & Technical Keyword Index"))
     ats_keywords = (
         "<b>Indexed Technologies &amp; Competencies for ATS Parsing:</b> "
-        "Artificial Intelligence, Machine Learning, Deep Learning, Embedded Systems, Internet of Things (IoT), TinyML, Edge AI, "
-        "ESP32, Arduino, Microcontroller Firmware, Electrochemical Impedance Spectroscopy (EIS), Capacitive Sensing, FDC1004, "
-        "AD9833 Signal Generator, ADS1115 ADC, Analog Sensors, Circuit Prototyping, Conformal Prediction, Random Forest, LightGBM, "
-        "scikit-learn, Sentinel Hub, Satellite Remote Sensing, NDVI Time Series, Walk-Forward Validation, Model Evaluation, MLOps, "
-        "Python, C, C++, JavaScript, TypeScript, Dart, SQL, React 19, Three.js, VRM Shaders, Flutter, FastAPI, Flask, Streamlit, "
-        "Node.js, RESTful APIs, Firebase, Cloud Firestore, Firebase Authentication, SQLite, Linux Shell, Git, GitHub Actions CI/CD, "
-        "Vercel Deployment, Automated Testing, Security Auditing, Role-Based Access Control (RBAC), Data Structures and Algorithms, "
-        "FIFO Queues, Dynamic Linked Lists, Graph Traversal, CPU Scheduling Algorithms, Quantum Entanglement Simulation (Qiskit), "
-        "Smart India Hackathon 2026, IEEE Active Member, LeetCode Problem Solving."
+        "Artificial Intelligence, Machine Learning, Deep Learning, Embedded Systems, Internet of Things (IoT), Edge AI, "
+        "Raspberry Pi 4, ESP32-S3, Arduino Uno, Electrochemical Impedance Spectroscopy (EIS), FDC1004, AD9833, ADS1115, "
+        "Conformal Prediction, Random Forest, Isolation Forest, LightGBM, scikit-learn, OpenCV, Sentinel Hub NDVI, "
+        "Purged Walk-Forward Validation, Hybrid RAG, Python, C, C++17, Rust FFI, TypeScript, JavaScript, Dart, SQL, "
+        "React 19, Next.js 15, Three.js, Atlassian Forge, Rovo Agents, FastAPI, Express, PostgreSQL, Redis, Flutter, "
+        "Firebase, Cloud Firestore, Docker, Kubernetes Helm, GitHub Actions CI/CD, Vercel, Pytest, Vitest, Playwright, "
+        "CodeQL, Security Auditing, RBAC, Data Structures, LinUCB Bandits, Qiskit Quantum Computing, IEEE Webmaster."
     )
     story.append(Paragraph(ats_keywords, keyword_style))
 
