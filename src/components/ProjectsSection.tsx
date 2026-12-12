@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { 
   FolderGit2, 
   ExternalLink, 
@@ -28,6 +28,19 @@ export const ProjectsSection: React.FC = () => {
     ? PROJECTS_DATA 
     : PROJECTS_DATA.filter((p) => p.category === filter);
 
+  const openModal = (project: ProjectItem, el: HTMLButtonElement) => {
+    triggerCardRef.current = el;
+    setSelectedProject(project);
+  };
+
+  const closeModal = useCallback(() => {
+    setSelectedProject(null);
+    // Return focus to the card that triggered the modal
+    setTimeout(() => {
+      triggerCardRef.current?.focus();
+    }, 50);
+  }, []);
+
   // Accessible ESC key listener and focus return
   useEffect(() => {
     if (selectedProject) {
@@ -52,20 +65,7 @@ export const ProjectsSection: React.FC = () => {
     } else {
       document.body.style.overflow = '';
     }
-  }, [selectedProject]);
-
-  const openModal = (project: ProjectItem, el: HTMLButtonElement) => {
-    triggerCardRef.current = el;
-    setSelectedProject(project);
-  };
-
-  const closeModal = () => {
-    setSelectedProject(null);
-    // Return focus to the card that triggered the modal
-    setTimeout(() => {
-      triggerCardRef.current?.focus();
-    }, 50);
-  };
+  }, [selectedProject, closeModal]);
 
   return (
     <section id="projects" className="py-24 relative">

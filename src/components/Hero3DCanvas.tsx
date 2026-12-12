@@ -36,19 +36,19 @@ export const Hero3DCanvas: React.FC<{ className?: string }> = ({
   className = 'min-h-[220px] max-h-[260px]',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [hasWebGL, setHasWebGL] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+  const [hasWebGL] = useState(() => (typeof window !== 'undefined' ? checkWebGLSupport() : true));
 
   useEffect(() => {
-    const webglOk = checkWebGLSupport();
-    setHasWebGL(webglOk);
-
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mediaQuery.matches);
     const handleMotionChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mediaQuery.addEventListener('change', handleMotionChange);
 
-    if (!webglOk || mediaQuery.matches || !containerRef.current) {
+    if (!hasWebGL || mediaQuery.matches || !containerRef.current) {
       return () => mediaQuery.removeEventListener('change', handleMotionChange);
     }
 
@@ -237,7 +237,7 @@ export const Hero3DCanvas: React.FC<{ className?: string }> = ({
         container.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [hasWebGL]);
 
   if (!hasWebGL || reducedMotion) {
     return (

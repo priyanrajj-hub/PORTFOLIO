@@ -57,6 +57,10 @@ function getAudioCacheKey(text: string, persona: string, lang: string): string {
   return `tts_${hash}`;
 }
 
+function formatCurrentTime(): string {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
 export const AiVoiceAssistant: React.FC<{
   initialOpen?: boolean;
   showFloatingOnMobile?: boolean;
@@ -89,7 +93,7 @@ export const AiVoiceAssistant: React.FC<{
     {
       sender: 'jarvis',
       text: VOICE_PERSONAS[voicePersona].greetingText,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      timestamp: formatCurrentTime()
     }
   ]);
 
@@ -156,6 +160,7 @@ export const AiVoiceAssistant: React.FC<{
         e.preventDefault();
         setIsOpen(true);
       } else if (e.key === 'Escape' && isOpen) {
+        stopSpeaking();
         setIsOpen(false);
       }
     };
@@ -167,19 +172,28 @@ export const AiVoiceAssistant: React.FC<{
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('open-ai-chat', handleCustomOpen);
-      stopSpeaking();
+    };
+  }, [isOpen]);
+
+  // Cleanup audio/recognition on unmount
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
       if (recognitionRef.current) {
         recognitionRef.current.stop();
       }
     };
-  }, [isOpen]);
+  }, []);
 
   // Focus input when opened
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 100);
-    } else {
-      stopSpeaking();
     }
   }, [isOpen]);
 
@@ -301,7 +315,7 @@ export const AiVoiceAssistant: React.FC<{
         {
           sender: 'jarvis',
           text: VOICE_PERSONAS[newPersona].greetingText,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          timestamp: formatCurrentTime()
         }
       ]);
       if (voiceEnabled) {
@@ -355,7 +369,7 @@ export const AiVoiceAssistant: React.FC<{
     const query = (customQuery || inputMessage).trim();
     if (!query || loading) return;
 
-    const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const timeStr = formatCurrentTime();
     const userMsg: Message = { sender: 'user', text: query, timestamp: timeStr };
     setMessages(prev => [...prev, userMsg]);
     setInputMessage('');
@@ -404,21 +418,21 @@ export const AiVoiceAssistant: React.FC<{
       const botMsg: Message = {
         sender: 'jarvis',
         text: aiReply,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        timestamp: formatCurrentTime()
       };
       setMessages(prev => [...prev, botMsg]);
 
       if (voiceEnabled) {
         playSpeech(aiReply, voicePersona, selectedLanguage.code);
       }
-    } catch (_err: unknown) {
+    } catch {
       const fallback = getGroundedFallbackResponse(query, selectedLanguage.code);
       setMessages(prev => [
         ...prev,
         {
           sender: 'jarvis',
           text: fallback,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          timestamp: formatCurrentTime(),
           error: true
         }
       ]);
@@ -436,7 +450,7 @@ export const AiVoiceAssistant: React.FC<{
       {
         sender: 'jarvis',
         text: VOICE_PERSONAS[voicePersona].greetingText,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        timestamp: formatCurrentTime()
       }
     ]);
   };
@@ -570,7 +584,10 @@ export const AiVoiceAssistant: React.FC<{
 
                 {/* Close Dialog */}
                 <button
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => {
+                    stopSpeaking();
+                    setIsOpen(false);
+                  }}
                   className="p-2 rounded-lg text-[#9a9aa8] hover:text-[#f4f1ea] hover:bg-white/[0.06] transition"
                   title="Close Assistant (ESC)"
                   aria-label="Close dialog"

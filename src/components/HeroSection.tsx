@@ -91,13 +91,16 @@ export const HeroSection: React.FC = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(ROLES[0].length);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
   const [enable3D, setEnable3D] = useState(false);
   const [typingReady, setTypingReady] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
     const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener('change', handler);
     const startTimer = setTimeout(() => setTypingReady(true), 2000);
@@ -131,14 +134,15 @@ export const HeroSection: React.FC = () => {
     if (!isDeleting && charIndex === currentRole.length) {
       typingSpeed = 2200; // Pause at end of word
     } else if (isDeleting && charIndex === 0) {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
       typingSpeed = 500;
     }
 
     const timer = setTimeout(() => {
       if (!isDeleting && charIndex === currentRole.length) {
         setIsDeleting(true);
+      } else if (isDeleting && charIndex === 0) {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
       } else if (isDeleting) {
         setCharIndex((prev) => prev - 1);
       } else {
