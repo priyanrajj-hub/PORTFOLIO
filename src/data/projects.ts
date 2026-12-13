@@ -19,6 +19,20 @@ export interface ProjectItem {
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
+    id: 'allociq-daa-dbms',
+    tag: 'ALLOC_AI//23',
+    title: 'AllocIQ — Bipartite Matching Campus Placement & Allocation System',
+    outcome: '3NF SQLite + Vector DB workbench solving capacitated bipartite matching with 6 pure-Python flow algorithms and RAG SQL advisor.',
+    category: 'Systems',
+    description: 'Full-stack DAA + DBMS college allocation engine assigning students across Placements, Internships, and Faculty Projects under seat capacities and multi-criteria preferences. Ingests unstructured student CSVs/JSONs into a 3NF SQLite database guarded by capacity triggers (1,425 audited ETL repairs), indexes records in an embedded SQLite Vector DB (rag_chunks), solves capacitated bipartite matching using 6 pure-Python algorithms (Greedy, Ford-Fulkerson, Edmonds-Karp, Dinic, Min-Cost Max-Flow, Gale-Shapley), and includes a 10-screen React Flow workbench with Pipeline Intelligence.',
+    technologies: ['FastAPI', 'Python 3', 'SQLite 3NF + Vector DB', 'React Flow', 'TypeScript', 'Max-Flow / Gale-Shapley'],
+    metrics: ['6 Pure-Python Flow Solvers', '1,425 Audited ETL Repairs', 'Embedded SQLite Vector RAG'],
+    role: 'Creator & Systems Architect',
+    status: 'Production',
+    githubUrl: 'https://github.com/priyanrajj-hub/DAA-DBMS-PROJECT',
+    demoUrl: 'https://allociq.vercel.app',
+  },
+  {
     id: 'cce-sem4-ai',
     tag: 'PWA_AI//01',
     title: 'Amrita CCE Sem IV — Attendance, Timetable & Cited AI PWA',

@@ -31,7 +31,7 @@ export const PERSONAL_INFO = {
     { label: 'Degree Programs', value: '3 Active' },
     { label: 'GitHub Codebase', value: '29 Public Repos' },
     { label: 'Live Deployments', value: '18+ Production' },
-    { label: 'Verified Licenses', value: '11+ Licenses' },
+    { label: 'Verified Licenses', value: '14+ Licenses' },
   ],
   specs: [
     { label: 'Hardware Rig', value: 'ASUS TUF Gaming Workstation' },
@@ -128,6 +128,42 @@ export const HACKATHONS_DATA: HackathonItem[] = [
 ];
 
 export const CERTIFICATIONS_DATA: Certification[] = [
+  {
+    id: 'cert-claude-101',
+    title: 'Claude 101',
+    issuer: 'Anthropic (Claude Academy)',
+    issueDate: 'Issued Dec 2026',
+    credentialId: '85b615adb27ca02747afe346aa229743',
+    skills: ['Claude AI', 'Prompt Engineering', 'AI Workflows'],
+    type: 'Cloud / AI',
+  },
+  {
+    id: 'cert-claude-code-101',
+    title: 'Claude Code 101',
+    issuer: 'Anthropic (Claude Academy)',
+    issueDate: 'Issued Dec 2026',
+    credentialId: '548c58d9b1cb66b72feedd1ea07203ba',
+    skills: ['Agentic Coding', 'Claude Code CLI', 'Developer Productivity'],
+    type: 'Cloud / AI',
+  },
+  {
+    id: 'cert-claude-cowork',
+    title: 'Introduction to Claude Cowork',
+    issuer: 'Anthropic (Claude Academy)',
+    issueDate: 'Issued Dec 2026',
+    credentialId: '12e34de2b80ca48e9208a159fd0efdc4',
+    skills: ['Collaborative AI Agents', 'Task Automation', 'Claude Cowork'],
+    type: 'Cloud / AI',
+  },
+  {
+    id: 'cert-cisco-networking',
+    title: 'Networking Basics',
+    issuer: 'Cisco Networking Academy',
+    issueDate: 'Issued Dec 2026',
+    credentialId: 'e12b07d6-fc81-4ad1-adad-321013f0ef82',
+    skills: ['IPv4/IPv6', 'Ethernet & Routers', 'Wireless Configuration'],
+    type: 'Systems',
+  },
   {
     id: 'cert-google-genai',
     title: 'Introduction to Generative AI',
